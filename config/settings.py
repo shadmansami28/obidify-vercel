@@ -28,10 +28,10 @@ SECRET_KEY = 'django-insecure-c10nixyo9@!_2*lpg&rn%+szs-4ex5#dugt$hk039p=@$a!&k*
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = os.getenv(
-    'ALLOWED_HOSTS',
-    'localhost,127.0.0.1'
-).split(',')
+ALLOWED_HOSTS = os.environ.get(
+    "DJANGO_ALLOWED_HOSTS",
+    ".vercel.app,localhost,127.0.0.1"
+).split(",")
 
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
