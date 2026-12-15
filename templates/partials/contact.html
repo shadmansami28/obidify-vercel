@@ -1,0 +1,29 @@
+<!-- CONTACT / QUOTE FORM -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta cta-form">
+      <div class="cta-copy">
+        <h2>Tell us what you want to build</h2>
+        <p>Share your idea and get a clear quote and plan within 48 hours.</p>
+      </div>
+      <form method="post" action="{% url 'home' %}#contact" class="quote" novalidate>
+        {% csrf_token %}
+        {% for message in messages %}
+          <p class="notice {{ message.tags }}" role="status">{{ message }}</p>
+        {% endfor %}
+        {% if form.non_field_errors %}<p class="notice error">{{ form.non_field_errors.0 }}</p>{% endif %}
+        <div class="hp" aria-hidden="true">{{ form.website }}</div>
+        {% for field in form.visible_fields %}{% if field.name != "website" %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+        {% endif %}{% endfor %}
+        <button type="submit" class="btn btn-dark">Send my request
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
