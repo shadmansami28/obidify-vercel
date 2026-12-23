@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}AI Chatbot Development – Obidify{% endblock %}
+{% block description %}Chatbots trained on your business that answer customers, book appointments and hand over to your team.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">AI Development</a><span>/</span><b>AI Chatbots</b></nav>
+      <h1>A chatbot that answers customers <mark>while you sleep</mark>.</h1>
+      <p class="lead">We build chatbots trained on your own content. They answer questions, take bookings and pass tricky chats to your team.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#process" class="btn btn-ghost">How we work</a>
+      </div>
+    </div>
+    <div class="cb-phone" aria-label="Chatbot demo: tap a question">
+      <div class="cb-head"><span class="cb-av">O</span><div><b>Obi, support assistant</b><small>● Online now</small></div></div>
+      <div class="cb-log" id="cbLog" aria-live="polite"></div>
+      <div class="cb-quick" id="cbQuick"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>More than a FAQ bot</h2><p>Chatbots that understand questions and take real actions.</p></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Trained on your content</h3><p>Your website, documents and past support chats become its knowledge.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Any language</h3><p>Talks to customers in English, Bangla and many more.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Smooth human hand-off</h3><p>When it is unsure, your team gets the chat plus a short summary.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Books and sells</h3><p>Takes orders, books appointments and collects lead details.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Connected to your tools</h3><p>Checks orders in your system and saves leads to your CRM.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Insights every week</h3><p>See top questions, unanswered topics and customer mood.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Where your chatbot lives</h2><p>One brain, available on every channel your customers use.</p></div>
+    <div class="cb-channels">
+      <article class="cb-ch"><span class="cb-ico">🌐</span><h3>Website</h3><p>A chat widget that matches your brand.</p></article>
+      <article class="cb-ch"><span class="cb-ico">💬</span><h3>WhatsApp</h3><p>Reply to customers on the app they already use.</p></article>
+      <article class="cb-ch"><span class="cb-ico">✈️</span><h3>Telegram</h3><p>Bots for communities, support and alerts.</p></article>
+      <article class="cb-ch"><span class="cb-ico">📸</span><h3>Messenger and Instagram</h3><p>Answer DMs from your social pages automatically.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>From idea to live chatbot</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Collect your content</h3><p>We gather FAQs, documents and common questions.</p></div>
+      <div class="step"><h3>Design conversations</h3><p>We define tone, flows and when to hand over to a person.</p></div>
+      <div class="step"><h3>Test with real questions</h3><p>We try hundreds of real customer questions before launch.</p></div>
+      <div class="step"><h3>Launch and improve</h3><p>We watch real chats and keep making it smarter.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Want a chatbot for your business?" text="Tell us where your customers talk to you. We will reply with a plan and quote within 48 hours." %}
+{% endblock %}

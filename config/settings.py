@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'cloudinary',
     'core',
     'software',
+    'aidev',
 ]
 
 MIDDLEWARE = [

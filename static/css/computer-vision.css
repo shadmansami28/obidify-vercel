@@ -1,0 +1,22 @@
+.cv-card{background:var(--dark);border-radius:28px;padding:16px;box-shadow:0 30px 70px rgba(16,17,20,.25)}
+.cv-scene{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#2a2c34,#1b1c21)}
+.cv-scene::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--yellow);opacity:.7;box-shadow:0 0 18px var(--yellow);animation:cvScan 3.2s linear infinite}
+@keyframes cvScan{from{top:0}to{top:100%}}
+.cv-belt{position:absolute;left:0;right:0;bottom:0;height:34%;background:repeating-linear-gradient(90deg,#26272d 0 22px,#2d2f36 22px 44px)}
+.cv-item{position:absolute;top:28%;width:20%;height:46%;border-radius:12px 12px 8px 8px;background:linear-gradient(180deg,#ffd75e,#ffc928)}
+.cv-item.i1{left:9%}.cv-item.i2{left:40%}.cv-item.i3{left:71%}
+.cv-lab{position:absolute;left:10%;right:10%;top:55%;height:22%;background:#fff;border-radius:4px;display:grid;place-items:center;font:700 clamp(7px,1.3vw,10px)/1 ui-monospace,Menlo,Consolas,monospace;color:#14161a}
+.cv-scratch{position:absolute;left:20%;top:18%;width:45%;height:3px;background:#8a6200;transform:rotate(-35deg);border-radius:2px}
+
+.cv-box{position:absolute;border:2px solid var(--yellow);border-radius:8px;opacity:0;transform:scale(.92);transition:opacity .35s,transform .35s;z-index:2}
+.cv-box em{position:absolute;left:-2px;bottom:100%;margin-bottom:3px;background:var(--yellow);color:var(--ink);font:700 11px/1 "Plus Jakarta Sans",system-ui,sans-serif;padding:3px 6px;border-radius:5px;white-space:nowrap}
+.cv-box[data-m="defects"]{border-color:#ff6b5e}
+.cv-box[data-m="defects"] em{background:#ff6b5e;color:#fff}
+.cv-scene[data-mode="detect"] .cv-box[data-m="detect"],
+.cv-scene[data-mode="defects"] .cv-box[data-m="defects"],
+.cv-scene[data-mode="ocr"] .cv-box[data-m="ocr"]{opacity:1;transform:none}
+
+.cv-modes{display:flex;gap:8px;flex-wrap:wrap;padding:14px 4px 0}
+.cv-modes button{padding:8px 14px;border-radius:999px;border:1px solid #3a3c46;color:#c9ccd4;font-size:13px;font-weight:700}
+.cv-modes button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.cv-cap{color:#c9ccd4;font-size:14px;padding:12px 4px 4px;min-height:34px}

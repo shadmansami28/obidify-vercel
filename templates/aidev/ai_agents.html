@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}AI Agent Development – Obidify{% endblock %}
+{% block description %}AI agents that take real actions in your tools: research, support, sales and operations, with safe guardrails.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">AI Development</a><span>/</span><b>AI Agents</b></nav>
+      <h1>AI agents that don't just answer. They <mark>get things done</mark>.</h1>
+      <p class="lead">Give an agent a goal and it plans the steps, uses your tools and reports back. You stay in control the whole time.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#process" class="btn btn-ghost">How we work</a>
+      </div>
+    </div>
+    <div class="ag-run" aria-label="Example agent run: pick a task">
+      <div class="ag-tasks">
+        <button type="button" data-ag-task="lead" aria-pressed="true">Research a lead</button>
+        <button type="button" data-ag-task="refund" aria-pressed="false">Handle a refund</button>
+        <button type="button" data-ag-task="report" aria-pressed="false">Weekly report</button>
+      </div>
+      <ol class="ag-log" id="agLog" aria-live="polite"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Chatbot vs AI agent</h2><p>A chatbot talks. An agent works.</p></div>
+    <div class="ag-vs">
+      <div class="ag-col"><h3>Chatbot</h3><ul><li>Answers questions</li><li>Waits for each message</li><li>Handles one conversation at a time</li><li>Tells you what to do next</li></ul></div>
+      <div class="ag-col pro"><h3>AI agent</h3><ul><li>Takes actions in your tools</li><li>Works toward a goal on its own</li><li>Handles many tasks in parallel</li><li>Asks for approval when unsure</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Agents for every team</h2><p>Start with one job and add more as it proves itself.</p></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Sales agent</h3><p>Researches leads, writes first emails and updates your CRM.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Support agent</h3><p>Resolves tickets, issues refunds within limits and escalates the rest.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Research agent</h3><p>Reads sources, compares options and writes a clear summary.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Operations agent</h3><p>Moves data between systems and follows up on late tasks.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Reporting agent</h3><p>Pulls numbers from your tools and sends the weekly report.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Recruiting agent</h3><p>Screens applications and schedules interviews.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap ag-guard">
+    <div class="sec-head" style="margin-bottom:0"><h2>You stay in control</h2><p>Agents act inside rules you set. Anything risky waits for a person to approve it.</p></div>
+    <div class="chips"><span>Human approval</span><span>Spending limits</span><span>Full action log</span><span>Read-only mode</span><span>Role-based access</span></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How we build an agent</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Pick one job</h3><p>We choose a task that is clear, repeated and worth automating.</p></div>
+      <div class="step"><h3>Connect your tools</h3><p>CRM, email, database and any API the agent needs.</p></div>
+      <div class="step"><h3>Test in safe mode</h3><p>The agent suggests actions and a person approves each one.</p></div>
+      <div class="step"><h3>Go live and monitor</h3><p>We widen its freedom step by step and watch every action.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Which task should an agent take over?" text="Describe the job your team repeats most. We will reply with a plan and quote within 48 hours." %}
+{% endblock %}

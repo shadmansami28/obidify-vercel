@@ -1,0 +1,25 @@
+.llm-card{background:var(--dark);color:#fff;border-radius:28px;padding:28px;box-shadow:0 30px 70px rgba(16,17,20,.25);position:relative;overflow:hidden}
+.llm-card::after{content:"";position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:50%;background:var(--yellow);opacity:.9;pointer-events:none}
+.llm-card small{display:block;color:#a9acb5;font-weight:600;position:relative;z-index:1}
+.llm-q{background:#2a2c34;border-radius:14px;padding:14px 16px;margin:8px 0 22px;font-weight:600;position:relative;z-index:1}
+.llm-a{min-height:130px;line-height:1.7;font-size:15px;margin-top:8px;position:relative;z-index:1}
+.llm-a::after{content:"▍";color:var(--yellow);animation:llmBlink 1s steps(1) infinite}
+@keyframes llmBlink{50%{opacity:0}}
+.llm-src{display:inline-block;margin-top:14px;padding:7px 12px;border-radius:999px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:13px;opacity:0;transition:opacity .4s;position:relative;z-index:1}
+.llm-src.show{opacity:1}
+
+.llm-pipe{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.llm-pipe button{width:100%;text-align:left;padding:16px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center}
+.llm-pipe button b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px}
+.llm-pipe button[aria-pressed="true"]{border-color:var(--ink);box-shadow:5px 5px 0 var(--yellow)}
+.llm-pipe button[aria-pressed="true"] b{background:var(--ink);color:var(--yellow)}
+.llm-detail{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.llm-detail h3{font-size:24px;margin-bottom:8px}
+.llm-detail p{color:var(--muted);max-width:720px;font-size:17px}
+
+.llm-tech{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.llm-tech .box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.llm-tech h3{font-size:18px;margin-bottom:14px}
+
+@media(max-width:1040px){.llm-pipe{grid-template-columns:1fr 1fr}.llm-tech{grid-template-columns:1fr}}
+@media(max-width:640px){.llm-pipe{grid-template-columns:1fr}}

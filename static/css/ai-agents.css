@@ -1,0 +1,27 @@
+.ag-run{background:var(--dark);color:#fff;border-radius:28px;padding:24px;box-shadow:0 30px 70px rgba(16,17,20,.25);position:relative;overflow:hidden}
+.ag-run::after{content:"";position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:50%;background:var(--yellow);opacity:.9;pointer-events:none}
+.ag-tasks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;position:relative;z-index:1}
+.ag-tasks button{padding:8px 14px;border-radius:999px;border:1px solid #3a3c46;color:#c9ccd4;font-size:13px;font-weight:700}
+.ag-tasks button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.ag-log{list-style:none;display:grid;gap:10px;min-height:310px;align-content:start;position:relative;z-index:1}
+.ag-step{display:flex;gap:12px;align-items:flex-start;background:#1f2026;border:1px solid #2c2e36;border-radius:14px;padding:12px 14px;font-size:14px;opacity:0;transform:translateY(8px);transition:.35s}
+.ag-step.in{opacity:1;transform:none}
+.ag-step b{flex:none;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:#2c2e36;color:#a9acb5;margin-top:1px}
+.ag-step span{word-break:break-word}
+.ag-step.tool b{background:var(--yellow-soft);color:var(--ink)}
+.ag-step.tool span{font:500 13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--yellow)}
+.ag-step.done{border-color:var(--yellow)}
+.ag-step.done b{background:var(--yellow);color:var(--ink)}
+
+.ag-vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ag-col{border-radius:var(--r);padding:32px;border:1px solid var(--line);background:#fff}
+.ag-col.pro{background:var(--dark);color:#fff;border-color:var(--dark)}
+.ag-col h3{font-size:22px;margin-bottom:18px}
+.ag-col ul{list-style:none;display:grid;gap:14px;font-weight:600;font-size:15px}
+.ag-col li{display:flex;gap:10px}
+.ag-col li::before{content:"–";color:var(--muted)}
+.ag-col.pro li::before{content:"✓";color:var(--yellow);font-weight:800}
+
+.ag-guard{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+
+@media(max-width:1040px){.ag-vs,.ag-guard{grid-template-columns:1fr}}

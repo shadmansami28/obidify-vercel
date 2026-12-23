@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Computer Vision Development – Obidify{% endblock %}
+{% block description %}Software that sees: object detection, quality inspection, OCR and image analysis for your business.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">AI Development</a><span>/</span><b>Computer Vision</b></nav>
+      <h1>Teach software to <mark>see</mark>: inspect, count and read images automatically.</h1>
+      <p class="lead">We build vision systems that find defects, count items and read text from photos and cameras, faster and more consistently than the human eye.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#process" class="btn btn-ghost">How we work</a>
+      </div>
+    </div>
+
+    <div class="cv-card">
+      <div class="cv-scene" id="cvScene" data-mode="detect" role="img" aria-label="Illustration of products on a conveyor belt with detection boxes">
+        <div class="cv-belt"></div>
+        <div class="cv-item i1"><span class="cv-lab">LOT 2487</span></div>
+        <div class="cv-item i2"><span class="cv-scratch"></span><span class="cv-lab">LOT 2487</span></div>
+        <div class="cv-item i3"><span class="cv-lab">LOT 2487</span></div>
+
+        <span class="cv-box" data-m="detect" style="left:7%;top:24%;width:24%;height:54%"><em>Product 98%</em></span>
+        <span class="cv-box" data-m="detect" style="left:38%;top:24%;width:24%;height:54%"><em>Product 99%</em></span>
+        <span class="cv-box" data-m="detect" style="left:69%;top:24%;width:24%;height:54%"><em>Product 97%</em></span>
+
+        <span class="cv-box" data-m="defects" style="left:42%;top:32%;width:13%;height:15%"><em>Scratch 94%</em></span>
+
+        <span class="cv-box" data-m="ocr" style="left:8%;top:52%;width:22%;height:14%"><em>LOT 2487</em></span>
+        <span class="cv-box" data-m="ocr" style="left:39%;top:52%;width:22%;height:14%"><em>LOT 2487</em></span>
+        <span class="cv-box" data-m="ocr" style="left:70%;top:52%;width:22%;height:14%"><em>LOT 2487</em></span>
+      </div>
+      <div class="cv-modes" role="group" aria-label="Choose what the system looks for">
+        <button type="button" data-cv-mode="detect" aria-pressed="true">Count items</button>
+        <button type="button" data-cv-mode="defects" aria-pressed="false">Find defects</button>
+        <button type="button" data-cv-mode="ocr" aria-pressed="false">Read text</button>
+      </div>
+      <p class="cv-cap" id="cvCaption" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>What computer vision can do for you</h2><p>Anything a person can check by looking, a camera and AI can check all day.</p></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Quality inspection</h3><p>Spot scratches, cracks and wrong labels on the production line.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Counting and tracking</h3><p>Count stock, vehicles or people and track movement over time.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Document and ID reading</h3><p>Pull text and fields from forms, receipts and ID cards (OCR).</p></article>
+      <article class="feat"><span class="num">04</span><h3>Safety monitoring</h3><p>Check for helmets, vests and restricted zones, and alert your team.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Retail shelf analytics</h3><p>See what is out of stock or placed in the wrong spot.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Image classification</h3><p>Sort photos automatically, such as crops, products or damage types.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Runs where you need it</h2><p>In the cloud, on a small device next to the camera, or inside a mobile app.</p></div>
+    <div class="chips"><span>Cloud</span><span>Edge devices</span><span>Mobile apps</span><span>IP and CCTV cameras</span><span>Drones</span></div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How a vision project runs</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Collect images</h3><p>We gather sample photos or video from your real setting.</p></div>
+      <div class="step"><h3>Label and train</h3><p>We mark what matters and train a model for your case.</p></div>
+      <div class="step"><h3>Test accuracy</h3><p>We measure results on new images and tune until it is reliable.</p></div>
+      <div class="step"><h3>Deploy and improve</h3><p>We install it, connect alerts and keep it learning.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="What should your software see?" text="Tell us what you want to check or count, and send an example photo later. We reply within 48 hours." %}
+{% endblock %}

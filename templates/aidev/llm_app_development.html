@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}LLM App Development – Obidify{% endblock %}
+{% block description %}Apps powered by large language models and your own data: document Q&A, copilots, content tools and smart search.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">AI Development</a><span>/</span><b>LLM App Development</b></nav>
+      <h1>Apps powered by large language models and <mark>your data</mark>.</h1>
+      <p class="lead">We build products that read your documents, answer with sources and fit into the way your team works.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#process" class="btn btn-ghost">How we work</a>
+      </div>
+    </div>
+    <div class="llm-card" aria-label="Example question and answer with a source">
+      <small>Customer asks</small>
+      <div class="llm-q">What is your refund policy?</div>
+      <small>AI answers from your documents</small>
+      <div class="llm-a" id="llmAnswer"></div>
+      <span class="llm-src" id="llmSource">📄 refund-policy.pdf, page 2</span>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>How an LLM app answers from your documents</h2><p>Click each step. This approach is called RAG (retrieval-augmented generation).</p></div>
+    <ol class="llm-pipe">
+      <li><button type="button" data-llm-step aria-pressed="true"><b>1</b>Your documents</button></li>
+      <li><button type="button" data-llm-step aria-pressed="false"><b>2</b>Chunk and embed</button></li>
+      <li><button type="button" data-llm-step aria-pressed="false"><b>3</b>Search</button></li>
+      <li><button type="button" data-llm-step aria-pressed="false"><b>4</b>LLM answers</button></li>
+      <li><button type="button" data-llm-step aria-pressed="false"><b>5</b>Check and log</button></li>
+    </ol>
+    <div class="llm-detail" id="llmDetail" aria-live="polite"><h3></h3><p></p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>What we build</h2><p>Practical tools that save hours, not demos that look good once.</p></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Document Q&amp;A</h3><p>Ask questions across contracts, manuals and policies and get sourced answers.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Internal copilots</h3><p>An assistant inside your tools that knows your company.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Content generation</h3><p>Drafts for product text, emails and reports in your brand voice.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Data extraction</h3><p>Turn invoices, forms and PDFs into clean structured data.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Smart search</h3><p>Search that understands meaning, not just exact words.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Summaries</h3><p>Long meetings, calls and reports reduced to the key points.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Tools we work with</h2><p>We choose the model that fits your quality, speed, cost and privacy needs.</p></div>
+    <div class="llm-tech">
+      <div class="box"><h3>Models</h3><div class="chips"><span>OpenAI</span><span>Anthropic Claude</span><span>Google Gemini</span><span>Llama</span><span>Mistral</span></div></div>
+      <div class="box"><h3>Building blocks</h3><div class="chips"><span>LangChain</span><span>LlamaIndex</span><span>pgvector</span><span>Pinecone</span><span>FastAPI</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How an LLM project runs</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Define the use case</h3><p>One clear problem and a way to measure success.</p></div>
+      <div class="step"><h3>Prepare your data</h3><p>We clean and organise the content the AI will use.</p></div>
+      <div class="step"><h3>Build and evaluate</h3><p>We test answers against real questions and fix weak spots.</p></div>
+      <div class="step"><h3>Deploy and monitor</h3><p>Launch with logging, cost tracking and safety checks.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Have an LLM idea?" text="Tell us what data you have and what you want people to do with it. We will reply within 48 hours." %}
+{% endblock %}
