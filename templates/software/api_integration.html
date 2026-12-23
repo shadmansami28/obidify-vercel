@@ -1,0 +1,75 @@
+{% extends "software/base_software.html" %}
+{% load static %}
+{% block title %}API Development & Integration – Obidify{% endblock %}
+{% block description %}Connect your software: payments, CRM, messaging, accounting and custom APIs, built to be reliable.{% endblock %}
+
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">Software Development</a><span>/</span><b>API Integration</b></nav>
+      <h1>Make your tools <mark>talk</mark> to each other.</h1>
+      <p class="lead">We build and connect APIs so data flows between your website, apps and business tools, without manual copy and paste.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#process" class="btn btn-ghost">How we work</a>
+      </div>
+    </div>
+    <div class="code" aria-label="Example API request">
+      <div class="code-top">
+        <div class="code-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-lang="curl">cURL</button>
+          <button type="button" role="tab" aria-selected="false" data-lang="python">Python</button>
+          <button type="button" role="tab" aria-selected="false" data-lang="js">JavaScript</button>
+        </div>
+        <button type="button" class="copy-btn" id="copyBtn">Copy</button>
+      </div>
+      <pre><code id="codeBody"></code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>What we connect</h2><p>If it has an API, we can integrate it. If it doesn't, we can build one.</p></div>
+    <div class="int-grid">
+      <article class="int"><h3>Payments</h3><div class="chips"><span>Stripe</span><span>PayPal</span><span>bKash</span><span>SSLCommerz</span></div></article>
+      <article class="int"><h3>CRM and sales</h3><div class="chips"><span>HubSpot</span><span>Salesforce</span><span>Zoho</span><span>Pipedrive</span></div></article>
+      <article class="int"><h3>Messaging and email</h3><div class="chips"><span>WhatsApp</span><span>Twilio</span><span>Slack</span><span>SendGrid</span></div></article>
+      <article class="int"><h3>Accounting</h3><div class="chips"><span>QuickBooks</span><span>Xero</span><span>FreshBooks</span></div></article>
+      <article class="int"><h3>Stores and shipping</h3><div class="chips"><span>Shopify</span><span>WooCommerce</span><span>FedEx</span><span>DHL</span></div></article>
+      <article class="int"><h3>Your own systems</h3><div class="chips"><span>REST</span><span>GraphQL</span><span>SOAP</span><span>Webhooks</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Integrations that don't break</h2><p>Connections fail when nobody plans for problems. We do.</p></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Retries and error handling</h3><p>Temporary failures are retried automatically, so no data is lost.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Webhooks</h3><p>Get updates the moment something changes, instead of checking again and again.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Logging and alerts</h3><p>See every request and get notified when something needs attention.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Secure access</h3><p>API keys, OAuth and encrypted secrets handled the right way.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Rate-limit aware</h3><p>Requests are paced so third-party services never block you.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Clear documentation</h3><p>Your team gets simple docs so anyone can maintain it later.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How an integration project runs</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Audit</h3><p>We review your tools, data and what needs to sync.</p></div>
+      <div class="step"><h3>Map</h3><p>We plan exactly which data moves where, and when.</p></div>
+      <div class="step"><h3>Build and test</h3><p>We build the connection and test it with real data.</p></div>
+      <div class="step"><h3>Monitor</h3><p>We watch it after launch and fix issues quickly.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Need systems connected?" text="List the tools you use and what should sync. We will reply with a plan and quote within 48 hours." %}
+{% endblock %}

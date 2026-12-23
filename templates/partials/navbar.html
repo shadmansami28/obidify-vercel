@@ -3,7 +3,7 @@
     <div class="nav-bar">
       <a href="{% url 'home' %}" class="logo" aria-label="Obidify home">Obidify</a>
       <ul class="menu">
-        <li><a href="#">Home</a></li>
+        <li><a href="{% url 'home' %}">Home</a></li>
         <li class="has-mega" id="svcItem">
           <button aria-expanded="false" aria-controls="mega" id="svcBtn">Services
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
@@ -17,7 +17,7 @@
             <div>
               <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
               <h4>Software Development</h4>
-              <ul><li><a href="#services">Custom Software</a></li><li><a href="#services">Web Applications</a></li><li><a href="#services">SaaS Development</a></li><li><a href="#services">API Integration</a></li></ul>
+              <ul><li><a href="{% url 'software:custom_software' %}">Custom Software</a></li><li><a href="{% url 'software:web_applications' %}">Web Applications</a></li><li><a href="{% url 'software:saas_development' %}">SaaS Development</a></li><li><a href="{% url 'software:api_integration' %}">API Integration</a></li></ul>
             </div>
             <div>
               <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
@@ -54,13 +54,73 @@
         <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
       </div>
     </div>
-    <div class="mobile" id="mobile">
+        <div class="mobile" id="mobile">
       <div class="mobile-in">
-        <a href="#">Home</a>
-        <details><summary>Services</summary>
-          <a href="#services">Software Development</a><a href="#services">AI Development</a><a href="#services">AI Automation</a><a href="#services">Web Development</a><a href="#services">Digital Marketing</a></details>
-        <a href="#work">Work</a><a href="#about">About</a><a href="#faq">Resources</a><a href="#contact">Contact</a>
-        <a href="#contact" class="btn btn-yellow">Get a Quote →</a>
+        <a href="{% url 'home' %}">Home</a>
+
+        <details class="m-services">
+          <summary>Services</summary>
+          <div class="m-niches">
+
+            <details class="m-niche">
+              <summary>Software Development</summary>
+              <div class="m-subs">
+                <a href="{% url 'software:custom_software' %}">Custom Software</a>
+                <a href="{% url 'software:web_applications' %}">Web Applications</a>
+                <a href="{% url 'software:saas_development' %}">SaaS Development</a>
+                <a href="{% url 'software:api_integration' %}">API Integration</a>
+              </div>
+            </details>
+
+            <details class="m-niche">
+              <summary>AI Development</summary>
+              <div class="m-subs">
+                <a href="{% url 'home' %}#services">AI Chatbots</a>
+                <a href="{% url 'home' %}#services">AI Agents</a>
+                <a href="{% url 'home' %}#services">LLM App Development</a>
+                <a href="{% url 'home' %}#services">Computer Vision</a>
+              </div>
+            </details>
+
+            <details class="m-niche">
+              <summary>AI Automation</summary>
+              <div class="m-subs">
+                <a href="{% url 'home' %}#services">Workflow Automation</a>
+                <a href="{% url 'home' %}#services">CRM &amp; Email Automation</a>
+                <a href="{% url 'home' %}#services">Document Processing</a>
+                <a href="{% url 'home' %}#services">Business Automation</a>
+              </div>
+            </details>
+
+            <details class="m-niche">
+              <summary>Web Development</summary>
+              <div class="m-subs">
+                <a href="{% url 'home' %}#services">WordPress</a>
+                <a href="{% url 'home' %}#services">Shopify &amp; eCommerce</a>
+                <a href="{% url 'home' %}#services">Webflow &amp; Framer</a>
+                <a href="{% url 'home' %}#services">Website Redesign</a>
+              </div>
+            </details>
+
+            <details class="m-niche">
+              <summary>Digital Marketing</summary>
+              <div class="m-subs">
+                <a href="{% url 'home' %}#services">SEO</a>
+                <a href="{% url 'home' %}#services">Google Ads</a>
+                <a href="{% url 'home' %}#services">Meta Ads</a>
+                <a href="{% url 'home' %}#services">Social Media Marketing</a>
+                <a href="{% url 'home' %}#services">Email Marketing</a>
+              </div>
+            </details>
+
+          </div>
+        </details>
+
+        <a href="{% url 'home' %}#work">Work</a>
+        <a href="{% url 'home' %}#about">About</a>
+        <a href="{% url 'home' %}#faq">Resources</a>
+        <a href="{% url 'home' %}#contact">Contact</a>
+        <a href="{% url 'home' %}#contact" class="btn btn-yellow">Get a Quote →</a>
       </div>
     </div>
   </nav>

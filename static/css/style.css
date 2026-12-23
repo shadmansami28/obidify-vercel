@@ -189,3 +189,23 @@ footer{padding:64px 0 32px}
   .cta{padding:56px 24px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Mobile menu: niches with sub-niche dropdowns */
+@media(max-width:1040px){
+  /* long lists need to scroll instead of being cut off */
+  .mobile.show{max-height:calc(100vh - 110px);overflow-y:auto}
+
+  .m-services>summary::after,
+  .m-niche>summary::after{transition:transform .2s}
+  .m-services[open]>summary::after{transform:rotate(180deg)}
+
+  .m-niches{padding:4px 0 8px 10px}
+  .mobile details.m-niche>summary{background:none;color:var(--ink);font-weight:600}
+  .mobile details.m-niche[open]>summary{background:var(--soft)}
+  .mobile details.m-niche[open]>summary::after{transform:rotate(180deg)}
+
+  .m-subs{display:grid;border-left:2px solid var(--yellow);margin:4px 0 8px 18px}
+  .mobile .m-subs a{padding:10px 12px 10px 14px;font-weight:500;font-size:14px;color:var(--muted)}
+  .mobile .m-subs a:hover{color:var(--ink)}
+}

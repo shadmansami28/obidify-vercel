@@ -1,0 +1,32 @@
+.mrr{background:var(--dark);color:#fff;border-radius:28px;padding:32px;position:relative;overflow:hidden;box-shadow:0 30px 70px rgba(16,17,20,.25)}
+.mrr::after{content:"";position:absolute;right:-60px;top:-60px;width:170px;height:170px;border-radius:50%;background:var(--yellow)}
+.mrr small,.mrr strong,.mrr em,.spark{position:relative;z-index:1}
+.mrr small{color:#a9acb5;font-weight:600}
+.mrr strong{display:block;font-size:50px;letter-spacing:-.04em;line-height:1.1;margin-top:6px}
+.mrr em{font-style:normal;color:var(--yellow);font-weight:700;font-size:14px}
+.spark{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:28px}
+.spark span{flex:1;height:var(--h);background:#2c2e36;border-radius:6px 6px 0 0}
+.spark span:last-child{background:var(--yellow)}
+
+.road{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.road button{width:100%;text-align:left;padding:18px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-weight:700;display:flex;gap:12px;align-items:center;transition:box-shadow .2s}
+.road button b{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:14px}
+.road button[aria-pressed="true"]{border-color:var(--ink);box-shadow:5px 5px 0 var(--yellow)}
+.road button[aria-pressed="true"] b{background:var(--ink);color:var(--yellow)}
+.road-detail{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.road-detail h3{font-size:24px;margin-bottom:8px}
+.road-detail p{color:var(--muted);max-width:720px;font-size:17px}
+
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px;align-items:center}
+.calc label{display:block;font-weight:700;margin-bottom:24px}
+.calc label span{display:flex;justify-content:space-between;gap:12px}
+.calc output{color:var(--muted)}
+.calc input[type=range]{width:100%;accent-color:var(--ink);margin-top:12px}
+.calc-note{color:var(--muted);font-size:14px}
+.calc-res{display:grid;gap:14px}
+.calc-res div{background:var(--dark);color:#fff;border-radius:18px;padding:22px}
+.calc-res small{color:#a9acb5;font-weight:600}
+.calc-res strong{display:block;font-size:34px;letter-spacing:-.03em;color:var(--yellow)}
+
+@media(max-width:1040px){.road{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr}}
+@media(max-width:640px){.road{grid-template-columns:1fr}}

@@ -1,0 +1,77 @@
+{% extends "software/base_software.html" %}
+{% load static %}
+{% block title %}Web Application Development – Obidify{% endblock %}
+{% block description %}Fast, secure web applications with dashboards, user accounts, payments and real-time features.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">Software Development</a><span>/</span><b>Web Applications</b></nav>
+      <h1>Web apps your users <mark>love</mark> to open every day.</h1>
+      <p class="lead">Dashboards, portals, marketplaces and tools that run in the browser. Fast, secure and easy to grow.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#process" class="btn btn-ghost">How we work</a>
+      </div>
+    </div>
+    <div class="browser" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span>app.yourcompany.com</span></div>
+      <div class="screen">
+        <div class="side"><b></b><b></b><b></b><b></b></div>
+        <div class="main">
+          <div class="kpis"><div><small>Users</small><strong>12.4k</strong></div><div><small>Orders</small><strong>3,208</strong></div><div><small>Growth</small><strong>+18%</strong></div></div>
+          <div class="chart"><span style="--h:35%"></span><span style="--h:55%"></span><span style="--h:42%"></span><span style="--h:70%"></span><span style="--h:60%"></span><span style="--h:85%"></span><span style="--h:75%"></span><span style="--h:100%"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Everything a modern web app needs</h2><p>Built in from day one, not bolted on later.</p></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Fast on every device</h3><p>Responsive layouts and optimized code that load quickly on phones and laptops.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Secure logins and roles</h3><p>Sign-up, password reset and permissions for admins, staff and customers.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Real-time updates</h3><p>Live notifications, chat and data that refresh without reloading.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Dashboards and reports</h3><p>Charts, filters and exports so users can see what matters.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Payments and billing</h3><p>Online payments, invoices and subscriptions that just work.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Works offline</h3><p>Installable apps that keep working when the connection drops.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Technology we use</h2><p>We pick the right tools for your project, not the trendiest ones.</p></div>
+    <div data-tabs>
+      <div class="tab-list" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="front">Frontend</button>
+        <button role="tab" aria-selected="false" data-tab="back">Backend</button>
+        <button role="tab" aria-selected="false" data-tab="data">Database</button>
+        <button role="tab" aria-selected="false" data-tab="cloud">Cloud</button>
+      </div>
+      <div class="stack-panel tab-panel" data-panel="front"><p>What users see and click on.</p><div class="chips"><span>React</span><span>Next.js</span><span>Vue</span><span>TypeScript</span><span>Tailwind CSS</span></div></div>
+      <div class="stack-panel tab-panel" data-panel="back" hidden><p>The logic that runs behind the scenes.</p><div class="chips"><span>Django</span><span>Node.js</span><span>FastAPI</span><span>Laravel</span></div></div>
+      <div class="stack-panel tab-panel" data-panel="data" hidden><p>Where your data lives safely.</p><div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Redis</span></div></div>
+      <div class="stack-panel tab-panel" data-panel="cloud" hidden><p>Hosting that scales with your users.</p><div class="chips"><span>AWS</span><span>Google Cloud</span><span>Docker</span><span>CI/CD</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>From idea to live app</h2><p>You see real progress every week.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Plan</h3><p>User flows, features and a clear scope.</p></div>
+      <div class="step"><h3>Design</h3><p>Clickable screens you approve before development.</p></div>
+      <div class="step"><h3>Develop</h3><p>Clean code, tested at every step.</p></div>
+      <div class="step"><h3>Launch</h3><p>Go live, monitor and keep improving.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Have a web app in mind?" text="Describe it in a few lines. We will send a plan, timeline and quote within 48 hours." %}
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "software/base_software.html" %}
+{% load static %}
+{% block title %}SaaS Development – Obidify{% endblock %}
+{% block description %}We design, build and launch SaaS products: MVPs, subscriptions, multi-tenant platforms and more.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">Software Development</a><span>/</span><b>SaaS Development</b></nav>
+      <h1>Turn your idea into a <mark>subscription</mark> product.</h1>
+      <p class="lead">We take your SaaS from first sketch to paying customers: MVP, billing, onboarding and the infrastructure to scale.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#roadmap" class="btn btn-ghost">See the roadmap</a>
+      </div>
+    </div>
+    <div class="mrr" aria-hidden="true">
+      <small>Monthly recurring revenue</small>
+      <strong>$24,800</strong>
+      <em>▲ 12% vs last month</em>
+      <div class="spark"><span style="--h:22%"></span><span style="--h:30%"></span><span style="--h:38%"></span><span style="--h:46%"></span><span style="--h:55%"></span><span style="--h:66%"></span><span style="--h:80%"></span><span style="--h:100%"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="roadmap">
+  <div class="wrap">
+    <div class="sec-head"><h2>Your SaaS roadmap</h2><p>Click a stage to see what happens.</p></div>
+    <ol class="road">
+      <li><button type="button" data-stage aria-pressed="true"><b>1</b>Validate</button></li>
+      <li><button type="button" data-stage aria-pressed="false"><b>2</b>Build MVP</button></li>
+      <li><button type="button" data-stage aria-pressed="false"><b>3</b>Launch</button></li>
+      <li><button type="button" data-stage aria-pressed="false"><b>4</b>Scale</button></li>
+    </ol>
+    <div class="road-detail" id="roadDetail" aria-live="polite"><h3></h3><p></p></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>SaaS essentials, built in</h2><p>The parts every subscription product needs.</p></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Multi-tenant architecture</h3><p>One platform that keeps every customer's data separate and safe.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Subscriptions and billing</h3><p>Plans, trials, upgrades, invoices and failed-payment handling.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Roles and permissions</h3><p>Teams, admins and members, each with the right access.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Usage analytics</h3><p>See who signs up, what they use and where they drop off.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Onboarding flows</h3><p>Guide new users to their first win in minutes.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Admin panel</h3><p>Manage customers, plans and support without touching code.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>What could your SaaS earn?</h2><p>Move the sliders to see a simple revenue picture.</p></div>
+    <div class="calc">
+      <div>
+        <label><span>Paying customers <output id="custOut">200</output></span><input type="range" id="cust" min="10" max="2000" step="10" value="200"></label>
+        <label><span>Price per customer, per month <output id="priceOut">$49</output></span><input type="range" id="price" min="5" max="500" step="5" value="49"></label>
+        <p class="calc-note">A simple illustration. Real results depend on churn, costs and growth.</p>
+      </div>
+      <div class="calc-res">
+        <div><small>Monthly revenue</small><strong id="mrrOut">$9,800</strong></div>
+        <div><small>Yearly revenue</small><strong id="arrOut">$117,600</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Ready to build your SaaS?" text="Share your idea and target customers. We will reply with an MVP plan and quote within 48 hours." %}
+{% endblock %}

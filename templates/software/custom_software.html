@@ -1,0 +1,80 @@
+{% extends "software/base_software.html" %}
+{% load static %}
+{% block title %}Custom Software Development – Obidify{% endblock %}
+{% block description %}Software built around the way your business works: internal tools, portals, workflow systems and more.{% endblock %}
+
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">Software Development</a><span>/</span><b>Custom Software</b></nav>
+      <h1>Software built around <mark>your</mark> business, not the other way round.</h1>
+      <p class="lead">Stop bending your process to fit someone else's product. We design and build software that matches how your team really works.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#process" class="btn btn-ghost">How we work</a>
+      </div>
+    </div>
+    <div class="vs" aria-label="Off-the-shelf software compared with custom software">
+      <div class="vs-col">
+        <h3>Off-the-shelf</h3>
+        <ul><li>Monthly fee for every user</li><li>Features you never use</li><li>Workarounds and spreadsheets</li><li>Limited integrations</li></ul>
+      </div>
+      <div class="vs-col">
+        <h3>Custom built</h3>
+        <ul><li>You own the code</li><li>Only the features you need</li><li>Matches your exact workflow</li><li>Connects to all your tools</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>What we build</h2><p>From a single internal tool to a complete business system.</p></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Internal tools</h3><p>Replace spreadsheets and email chains with one tool your team actually likes.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Customer portals</h3><p>A secure place for customers to order, track progress and get support.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Workflow systems</h3><p>Approvals, notifications and hand-offs that run on their own.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Dashboards and reports</h3><p>All your key numbers in one place, updated live.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Legacy modernization</h3><p>Move old systems to modern technology without stopping the business.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Mobile companions</h3><p>Phone apps that work alongside your main system.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Made for your industry</h2><p>Pick an industry to see the kind of systems we build.</p></div>
+    <div data-tabs>
+      <div class="tab-list" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="health">Healthcare</button>
+        <button role="tab" aria-selected="false" data-tab="logistics">Logistics</button>
+        <button role="tab" aria-selected="false" data-tab="retail">Retail</button>
+        <button role="tab" aria-selected="false" data-tab="education">Education</button>
+        <button role="tab" aria-selected="false" data-tab="finance">Finance</button>
+      </div>
+      <div class="panel tab-panel" data-panel="health"><div><h3>Healthcare</h3><p>Software that saves staff time and keeps patient data safe.</p></div><ul><li>Appointment and booking systems</li><li>Patient records and reminders</li><li>Clinic management dashboards</li></ul></div>
+      <div class="panel tab-panel" data-panel="logistics" hidden><div><h3>Logistics</h3><p>Know where every order is and what needs attention next.</p></div><ul><li>Fleet and delivery tracking</li><li>Warehouse and stock control</li><li>Route and dispatch planning</li></ul></div>
+      <div class="panel tab-panel" data-panel="retail" hidden><div><h3>Retail</h3><p>Connect your shop, stock and customers in one system.</p></div><ul><li>Inventory and order management</li><li>Loyalty and customer apps</li><li>Point-of-sale integrations</li></ul></div>
+      <div class="panel tab-panel" data-panel="education" hidden><div><h3>Education</h3><p>Tools that make teaching and administration simpler.</p></div><ul><li>Learning and course platforms</li><li>Student and attendance tracking</li><li>Fee and result management</li></ul></div>
+      <div class="panel tab-panel" data-panel="finance" hidden><div><h3>Finance</h3><p>Secure, auditable software for money-related work.</p></div><ul><li>Invoicing and billing systems</li><li>Loan and application workflows</li><li>Reporting and compliance tools</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How a custom project runs</h2><p>Clear steps and weekly updates from start to finish.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Discovery workshop</h3><p>We map your process and agree on what to build first.</p></div>
+      <div class="step"><h3>Scope and design</h3><p>You approve screens, features and timeline before coding.</p></div>
+      <div class="step"><h3>Build in sprints</h3><p>Working software every two weeks, with your feedback each time.</p></div>
+      <div class="step"><h3>Launch and support</h3><p>We deploy, train your team and keep improving it.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Let's scope your custom software" text="Tell us what slows your team down. We will reply with a plan and quote within 48 hours." %}
+{% endblock %}

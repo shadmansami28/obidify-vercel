@@ -10,17 +10,26 @@ const burger=document.getElementById('burger'),mobile=document.getElementById('m
 burger.addEventListener('click',()=>{const s=mobile.classList.toggle('show');burger.setAttribute('aria-expanded',s)});
 mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobile.classList.remove('show')));
 
-// Hero automation loop
+// Mobile menu: keep only one niche open at a time
+document.querySelectorAll('.m-niche').forEach(d => {
+  d.addEventListener('toggle', () => {
+    if (d.open) document.querySelectorAll('.m-niche').forEach(o => { if (o !== d) o.open = false; });
+  });
+});
+
+// Hero automation loop (homepage only)
 const nodes=[...document.querySelectorAll('[data-n]')],out=document.getElementById('flowOut');
-const msgs=['New lead from <b>Sara M.</b> – asking about an AI chatbot.','AI replied in <b>12 seconds</b> with pricing and a booking link.','Lead saved. Sales team notified on Slack.'];
-let i=0;
-function tick(){
-  nodes.forEach((n,k)=>n.classList.toggle('on',k===i));
-  out.innerHTML=msgs[i];
-  i=(i+1)%nodes.length;
+if(out){
+  const msgs=['New lead from <b>Sara M.</b> – asking about an AI chatbot.','AI replied in <b>12 seconds</b> with pricing and a booking link.','Lead saved. Sales team notified on Slack.'];
+  let i=0;
+  const tick=()=>{
+    nodes.forEach((n,k)=>n.classList.toggle('on',k===i));
+    out.innerHTML=msgs[i];
+    i=(i+1)%nodes.length;
+  };
+  tick();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(tick,2200);
 }
-tick();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(tick,2200);
 
 // Count-up stats
 const io=new IntersectionObserver(es=>es.forEach(e=>{
