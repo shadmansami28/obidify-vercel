@@ -1,0 +1,30 @@
+.ba-board{background:var(--dark);color:#fff;border-radius:28px;padding:22px;box-shadow:0 30px 70px rgba(16,17,20,.25)}
+.ba-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:700}
+.ba-head button{background:var(--yellow);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:800;font-size:13px}
+.ba-list{list-style:none;display:grid;gap:10px}
+.ba-list li{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;background:#1f2026;border:1px solid #2c2e36;border-radius:14px;padding:13px 14px;font-size:14px;transition:.35s}
+.ba-list b{color:#a9acb5}
+.ba-list i{font-style:normal;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:#2c2e36;color:#a9acb5;min-width:82px;text-align:center}
+.ba-list li.auto{border-color:var(--yellow);background:#26241a}
+.ba-list li.auto i{background:var(--yellow);color:var(--ink)}
+.ba-list li.auto b{color:var(--yellow);text-decoration:line-through}
+.ba-total{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid #2c2e36;color:#c9ccd4;font-weight:600}
+.ba-total strong{font-size:30px;letter-spacing:-.03em;color:var(--yellow)}
+
+.ba-panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.ba-panel h3{font-size:24px;margin-bottom:16px}
+.ba-panel ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba-panel li{background:var(--soft);padding:13px 16px;border-radius:12px;font-weight:600;font-size:15px}
+
+.ba-calc{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px;align-items:center}
+.ba-calc label{display:block;font-weight:700;margin-bottom:24px}
+.ba-calc label span{display:flex;justify-content:space-between;gap:12px}
+.ba-calc output{color:var(--muted)}
+.ba-calc input[type=range]{width:100%;accent-color:var(--ink);margin-top:12px}
+.ba-res{display:grid;gap:14px}
+.ba-res div{background:var(--dark);color:#fff;border-radius:18px;padding:22px}
+.ba-res small{color:#a9acb5;font-weight:600}
+.ba-res strong{display:block;font-size:34px;letter-spacing:-.03em;color:var(--yellow)}
+
+@media(max-width:1040px){.ba-calc{grid-template-columns:1fr}}
+@media(max-width:640px){.ba-panel ul{grid-template-columns:1fr}.ba-list li{grid-template-columns:1fr auto}.ba-list i{grid-column:1/-1}}

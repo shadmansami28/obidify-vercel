@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}CRM & Email Automation – Obidify{% endblock %}
+{% block description %}Automated follow-ups, lead nurturing and customer emails connected to your CRM.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">AI Automation</a><span>/</span><b>CRM &amp; Email Automation</b></nav>
+      <h1>Never forget a <mark>follow-up</mark> again.</h1>
+      <p class="lead">We connect your CRM and email so every lead gets the right message at the right time, written in your voice and sent automatically.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#sequences" class="btn btn-ghost">See a sequence</a>
+      </div>
+    </div>
+
+    <div class="crm-hero" aria-label="Example lead scoring">
+      <small>New lead: Sara M., Acme Ltd</small>
+      <div class="crm-mail-prev">
+        <b>Subject: Quick idea for Acme's support team</b>
+        <p>Hi Sara, I saw you downloaded our guide. Here are 3 ways teams like yours cut reply time in half…</p>
+        <em>Sent automatically · Day 0</em>
+      </div>
+      <div class="crm-score">
+        <span>Lead score <strong id="crmScoreNum">35</strong></span>
+        <div class="crm-bar"><i id="crmScoreBar"></i></div>
+        <small id="crmScoreNote">Opened email 1</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sequences">
+  <div class="wrap">
+    <div class="sec-head"><h2>Pick a sequence</h2><p>Each one runs by itself and stops the moment the customer replies.</p></div>
+    <div class="tab-list" id="crmTabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-crm-seq="lead">New lead nurture</button>
+      <button type="button" role="tab" aria-selected="false" data-crm-seq="cart">Abandoned cart</button>
+      <button type="button" role="tab" aria-selected="false" data-crm-seq="winback">Win-back</button>
+    </div>
+    <div class="crm-stats" id="crmStats"></div>
+    <ol class="crm-line" id="crmLine"></ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>What we set up</h2></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Lead scoring</h3><p>Points for opens, clicks and visits so sales calls the warmest leads first.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Personal emails</h3><p>Names, company and past activity filled in. AI drafts, you approve the tone.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Auto-updated CRM</h3><p>Every email, reply and deal stage is logged without typing.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Meeting booking</h3><p>Interested leads get a link to book straight into your calendar.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Reply detection</h3><p>When someone replies, automation stops and a person takes over.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Clear reports</h3><p>See opens, replies and revenue from each sequence.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Works with your tools</h2></div>
+    <div class="chips"><span>HubSpot</span><span>Salesforce</span><span>Zoho CRM</span><span>Pipedrive</span><span>Mailchimp</span><span>Gmail</span><span>Outlook</span><span>SendGrid</span></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How we set it up</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Review your funnel</h3><p>We look at how leads arrive and where they go quiet.</p></div>
+      <div class="step"><h3>Write the sequences</h3><p>Short, human emails in your voice for each stage.</p></div>
+      <div class="step"><h3>Connect and test</h3><p>We link CRM and email and test with sample leads.</p></div>
+      <div class="step"><h3>Improve with data</h3><p>We test subject lines and timing to lift replies.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Ready to follow up automatically?" text="Tell us which CRM and email tool you use. We will reply with a plan and quote within 48 hours." %}
+{% endblock %}

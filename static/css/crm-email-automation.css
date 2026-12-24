@@ -1,0 +1,26 @@
+.crm-hero{background:var(--dark);color:#fff;border-radius:28px;padding:26px;box-shadow:0 30px 70px rgba(16,17,20,.25);position:relative;overflow:hidden}
+.crm-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:50%;background:var(--yellow);opacity:.9;pointer-events:none}
+.crm-hero>*{position:relative;z-index:1}
+.crm-hero>small{color:#a9acb5;font-weight:600}
+.crm-mail-prev{background:#fff;color:var(--ink);border-radius:16px;padding:18px;margin:12px 0 20px}
+.crm-mail-prev b{font-size:15px;display:block;margin-bottom:8px}
+.crm-mail-prev p{color:var(--muted);font-size:14px;margin-bottom:10px}
+.crm-mail-prev em{font-style:normal;font-size:12px;font-weight:700;background:var(--yellow-soft);padding:4px 10px;border-radius:999px}
+.crm-score span{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:8px}
+.crm-score strong{color:var(--yellow);font-size:20px}
+.crm-bar{height:10px;border-radius:999px;background:#2c2e36;overflow:hidden}
+.crm-bar i{display:block;height:100%;width:35%;background:var(--yellow);border-radius:999px;transition:width .8s}
+.crm-score small{display:block;margin-top:8px;color:#a9acb5;font-size:13px}
+
+.crm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.crm-stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.crm-stat strong{display:block;font-size:28px;letter-spacing:-.03em}
+.crm-stat span{color:var(--muted);font-size:14px;font-weight:600}
+.crm-line{list-style:none;border-left:2px solid var(--yellow);margin-left:8px;padding-left:28px}
+.crm-mail{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px;position:relative}
+.crm-mail::before{content:"";position:absolute;left:-37px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--yellow)}
+.crm-day{display:inline-block;font-size:12px;font-weight:800;background:var(--ink);color:var(--yellow);padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.crm-mail h3{font-size:17px;margin-bottom:4px}
+.crm-mail p{color:var(--muted);font-size:15px}
+
+@media(max-width:640px){.crm-stats{grid-template-columns:1fr}}

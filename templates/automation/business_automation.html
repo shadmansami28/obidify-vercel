@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Business Automation – Obidify{% endblock %}
+{% block description %}Automate finance, HR, sales and operations so your team spends time on work that grows the business.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">AI Automation</a><span>/</span><b>Business Automation</b></nav>
+      <h1>Give your team their <mark>time back</mark>.</h1>
+      <p class="lead">We find the repetitive work slowing your business down and automate it across finance, HR, sales and operations.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#calculator" class="btn btn-ghost">Calculate savings</a>
+      </div>
+    </div>
+
+    <div class="ba-board" aria-label="Before and after automation">
+      <div class="ba-head"><span>Weekly tasks</span><button type="button" id="baToggle">⚡ Automate</button></div>
+      <ul class="ba-list" id="baList">
+        <li data-h="6"><span>Typing invoices into the system</span><b>6 h</b><i>Manual</i></li>
+        <li data-h="4"><span>Building the weekly report</span><b>4 h</b><i>Manual</i></li>
+        <li data-h="5"><span>Sending follow-up emails</span><b>5 h</b><i>Manual</i></li>
+        <li data-h="3"><span>Copying data between tools</span><b>3 h</b><i>Manual</i></li>
+      </ul>
+      <div class="ba-total">Time saved each week <strong id="baSaved">0 h</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Automation for every team</h2><p>Pick a department to see typical wins.</p></div>
+    <div class="tab-list" role="tablist" id="baTabs">
+      <button type="button" role="tab" aria-selected="true" data-ba-tab="finance">Finance</button>
+      <button type="button" role="tab" aria-selected="false" data-ba-tab="hr">HR</button>
+      <button type="button" role="tab" aria-selected="false" data-ba-tab="sales">Sales</button>
+      <button type="button" role="tab" aria-selected="false" data-ba-tab="ops">Operations</button>
+    </div>
+    <div class="ba-panel" id="baPanel"><h3></h3><ul></ul></div>
+  </div>
+</section>
+
+<section id="calculator">
+  <div class="wrap">
+    <div class="sec-head"><h2>How much could you save?</h2><p>Move the sliders. This is a simple estimate that assumes 80% of the task can be automated.</p></div>
+    <div class="ba-calc">
+      <div>
+        <label><span>Times the task happens each week <output id="baTasksOut">40</output></span><input type="range" id="baTasks" min="1" max="200" value="40"></label>
+        <label><span>Minutes per time <output id="baMinOut">15</output></span><input type="range" id="baMin" min="1" max="60" value="15"></label>
+        <label><span>Cost of staff time, per hour <output id="baCostOut">$20</output></span><input type="range" id="baCost" min="5" max="100" step="5" value="20"></label>
+      </div>
+      <div class="ba-res">
+        <div><small>Hours saved each year</small><strong id="baHours">0</strong></div>
+        <div><small>Money saved each year</small><strong id="baMoney">$0</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Why start with automation</h2></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Fewer mistakes</h3><p>Machines do not mistype or forget a step.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Faster service</h3><p>Customers get answers and results in minutes, not days.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Happier team</h3><p>People spend time on thinking and relationships, not copy and paste.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How we work with you</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Process audit</h3><p>We watch how work gets done and where time is lost.</p></div>
+      <div class="step"><h3>Savings roadmap</h3><p>We rank ideas by time saved against effort.</p></div>
+      <div class="step"><h3>Build quick wins</h3><p>First automations go live in weeks, not months.</p></div>
+      <div class="step"><h3>Expand</h3><p>We keep automating, step by step, as results appear.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Find out what you could automate" text="Tell us about your team and the tasks that eat the most time. We will reply within 48 hours." %}
+{% endblock %}

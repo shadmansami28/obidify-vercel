@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Document Processing Automation – Obidify{% endblock %}
+{% block description %}Extract data from invoices, forms, receipts and contracts automatically and send it to your systems.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">AI Automation</a><span>/</span><b>Document Processing</b></nav>
+      <h1>Stop typing from <mark>paper and PDFs</mark>.</h1>
+      <p class="lead">Our software reads invoices, forms, receipts and contracts, pulls out the data you need and sends it straight to your systems.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#process" class="btn btn-ghost">How we work</a>
+      </div>
+    </div>
+
+    <div class="dp-card" aria-label="Demo: extract data from an invoice">
+      <div class="dp-paper" id="dpPaper">
+        <div class="dp-title">INVOICE</div>
+        <div class="dp-row"><span>Vendor</span><span class="dp-f" data-f="Vendor">Northwind Supplies</span></div>
+        <div class="dp-row"><span>Invoice no.</span><span class="dp-f" data-f="Invoice no.">INV-2041</span></div>
+        <div class="dp-row"><span>Date</span><span class="dp-f" data-f="Date">12 Mar 2026</span></div>
+        <div class="dp-row"><span>Due date</span><span class="dp-f" data-f="Due date">11 Apr 2026</span></div>
+        <div class="dp-row"><span>Total</span><span class="dp-f" data-f="Total">$1,284.00</span></div>
+      </div>
+      <div class="dp-out" id="dpOut" aria-live="polite"><em>Press the button to extract the data.</em></div>
+      <div class="dp-btns">
+        <button type="button" id="dpRun">Extract data</button>
+        <button type="button" id="dpReset" class="dp-ghost">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Documents we can read</h2><p>Scanned, photographed or digital, in any layout.</p></div>
+    <div class="chips"><span>Invoices</span><span>Receipts</span><span>Purchase orders</span><span>ID cards</span><span>Application forms</span><span>Contracts</span><span>Bank statements</span><span>Handwritten forms</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>More than copying text</h2></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>OCR and AI reading</h3><p>Reads printed and handwritten text, even from phone photos.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Smart field detection</h3><p>Finds totals, dates and names no matter where they sit on the page.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Automatic checks</h3><p>Flags missing fields, duplicates and totals that do not add up.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Sends data onward</h3><p>Pushes results to accounting, CRM, spreadsheets or your database.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Human review queue</h3><p>Only unsure documents go to a person, with the problem highlighted.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Auto-sort and file</h3><p>Documents are named, sorted and stored in the right folder.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How the pipeline works</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Receive</h3><p>Email, upload, scan or phone photo. Any source works.</p></div>
+      <div class="step"><h3>Read and extract</h3><p>AI finds and reads every field you care about.</p></div>
+      <div class="step"><h3>Check</h3><p>Rules and confidence scores catch mistakes.</p></div>
+      <div class="step"><h3>Deliver</h3><p>Clean data lands in your system, ready to use.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Drowning in documents?" text="Tell us which documents you handle and how many per month. We will reply within 48 hours." %}
+{% endblock %}

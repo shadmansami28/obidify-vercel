@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Workflow Automation – Obidify{% endblock %}
+{% block description %}Connect your apps and let routine work run itself: approvals, notifications, data sync and follow-ups.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">AI Automation</a><span>/</span><b>Workflow Automation</b></nav>
+      <h1>If this happens, <mark>do that</mark>, automatically.</h1>
+      <p class="lead">We connect your tools and turn repeated manual steps into workflows that run on their own, 24 hours a day.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#process" class="btn btn-ghost">How we work</a>
+      </div>
+    </div>
+
+    <div class="wf-builder" aria-label="Build a sample workflow">
+      <div class="wf-pick">
+        <span>When this happens</span>
+        <div class="wf-opts" data-wf-group="trigger">
+          <button type="button" aria-pressed="true">New form submission</button>
+          <button type="button" aria-pressed="false">Invoice is overdue</button>
+          <button type="button" aria-pressed="false">New order placed</button>
+        </div>
+      </div>
+      <div class="wf-pick">
+        <span>Do this</span>
+        <div class="wf-opts" data-wf-group="action">
+          <button type="button" aria-pressed="true">Add to CRM</button>
+          <button type="button" aria-pressed="false">Send an email</button>
+          <button type="button" aria-pressed="false">Alert the team on Slack</button>
+        </div>
+      </div>
+      <div class="wf-flow">
+        <div class="wf-node" id="wfTrigger"><b>Trigger</b><span></span></div>
+        <div class="wf-line"></div>
+        <div class="wf-node" id="wfCheck"><b>Check</b><span>AI checks the details and removes duplicates</span></div>
+        <div class="wf-line"></div>
+        <div class="wf-node" id="wfAction"><b>Action</b><span></span></div>
+      </div>
+      <button type="button" class="wf-run" id="wfRun">▶ Run workflow</button>
+      <p class="wf-result" id="wfResult" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Work you can stop doing by hand</h2><p>If your team does it more than once a week, it can probably be automated.</p></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Lead routing</h3><p>New leads go to the right salesperson within seconds.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Approvals</h3><p>Requests move to the right person and get reminders until done.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Data sync</h3><p>Keep your CRM, store, sheets and accounting tools matching.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Notifications</h3><p>The right people hear about important events instantly.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Onboarding</h3><p>New customers and staff get accounts, emails and tasks automatically.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Scheduled reports</h3><p>Reports are built and sent on time, every time.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>Tools we use</h2><p>No-code when it is enough, custom code when it matters.</p></div>
+    <div class="chips"><span>Zapier</span><span>Make</span><span>n8n</span><span>Power Automate</span><span>Webhooks and APIs</span><span>Custom Python</span><span>AI steps</span></div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How we automate a workflow</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Map the process</h3><p>We write down each step, owner and tool involved.</p></div>
+      <div class="step"><h3>Pick what to automate</h3><p>We start with the tasks that save the most time.</p></div>
+      <div class="step"><h3>Build and test</h3><p>We test with real data and add error alerts.</p></div>
+      <div class="step"><h3>Monitor</h3><p>We watch runs and fix anything that breaks.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="What should run by itself?" text="Tell us the task your team repeats most. We will reply with a plan and quote within 48 hours." %}
+{% endblock %}
