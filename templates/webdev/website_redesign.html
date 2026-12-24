@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Website Redesign – Obidify{% endblock %}
+{% block description %}Give your old website a modern look, faster speed and better results, without losing your Google rankings.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">Web Development</a><span>/</span><b>Website Redesign</b></nav>
+      <h1>Your website, <mark>rebuilt</mark> to win customers.</h1>
+      <p class="lead">A modern look, faster pages and a clear path to enquiries and sales. And we protect the Google rankings you already have.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#check" class="btn btn-ghost">Do I need a redesign?</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="rd-cmp" id="rdCmp" style="--pos:50%">
+        <div class="rd-layer rd-old" aria-hidden="true">
+          <span class="rd-tag">Before</span>
+          <div class="rd-oldnav"><u>HOME</u> | <u>ABOUT US</u> | <u>SERVICES</u> | <u>PRODUCTS</u> | <u>GALLERY</u> | <u>CONTACT</u></div>
+          <div class="rd-oldh">WELCOME TO OUR WEBSITE!!!</div>
+          <p>We are a company that offers many services since 1998. Please read below for more information about everything we do and our history…</p>
+          <div class="rd-oldbtns"><i>Click here</i><i>Click here</i><i>More</i></div>
+          <div class="rd-oldimgs"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="rd-layer rd-new" aria-hidden="true">
+          <span class="rd-tag">After</span>
+          <div class="rd-newnav"><b>Brightside</b><span><i></i><i></i><i></i></span></div>
+          <h3>Fix it right.<br>Book in 30 seconds.</h3>
+          <p>Trusted by 2,000+ local homes.</p>
+          <span class="rd-newbtn">Book now</span>
+          <div class="rd-newcards"><i></i><i></i><i></i></div>
+        </div>
+        <div class="rd-line" aria-hidden="true"><span>⇆</span></div>
+        <input type="range" id="rdRange" min="5" max="95" value="50" aria-label="Drag to compare the old and new website design">
+      </div>
+      <p class="rd-hint">Drag the slider to compare</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="check">
+  <div class="wrap">
+    <div class="sec-head"><h2>Does your site need a redesign?</h2><p>Tick everything that sounds like your website.</p></div>
+    <div class="rd-checker">
+      <ul class="rd-list" id="rdList">
+        <li><label><input type="checkbox"><span>It looks outdated next to competitors</span></label></li>
+        <li><label><input type="checkbox"><span>It is hard to use on a phone</span></label></li>
+        <li><label><input type="checkbox"><span>Pages load slowly</span></label></li>
+        <li><label><input type="checkbox"><span>Few visitors turn into enquiries or sales</span></label></li>
+        <li><label><input type="checkbox"><span>It is hard for us to update ourselves</span></label></li>
+        <li><label><input type="checkbox"><span>Our traffic from Google keeps dropping</span></label></li>
+      </ul>
+      <div class="rd-verdict" id="rdVerdict" aria-live="polite">
+        <strong id="rdCount">0 of 6</strong>
+        <p id="rdMsg"></p>
+        <a href="#contact" class="btn btn-dark">Ask for a free review</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>What we improve</h2></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Fresh, modern design</h3><p>A look that matches your brand today, not ten years ago.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Mobile-first</h3><p>Most visitors are on phones. We design for them first.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Speed</h3><p>Lighter pages that load quickly on any connection.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Clearer messages</h3><p>Rewritten page structure that guides visitors to act.</p></article>
+      <article class="feat"><span class="num">05</span><h3>SEO protected</h3><p>We map old pages to new ones so rankings carry over.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Easy to update</h3><p>A modern platform your team can manage.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How a redesign runs</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Audit</h3><p>We review speed, SEO, content and what visitors do now.</p></div>
+      <div class="step"><h3>Plan</h3><p>New structure and a redirect map to protect rankings.</p></div>
+      <div class="step"><h3>Design and build</h3><p>You approve the design, then we build and test.</p></div>
+      <div class="step"><h3>Launch and monitor</h3><p>Go live with redirects, then track traffic closely.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Want a fresh start for your website?" text="Send us your current site address in the message. We will reply with a review and quote within 48 hours." %}
+{% endblock %}

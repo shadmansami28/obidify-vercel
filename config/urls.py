@@ -23,4 +23,5 @@ urlpatterns = [
     path("", include("core.urls")),
     path("ai/", include("aidev.urls")),
     path("automation/", include("automation.urls")),
+    path("web/", include("webdev.urls")),
 ]

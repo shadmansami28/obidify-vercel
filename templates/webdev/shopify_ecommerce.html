@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Shopify &amp; eCommerce Development – Obidify{% endblock %}
+{% block description %}Online stores on Shopify, WooCommerce or custom platforms, built to turn visitors into customers.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">Web Development</a><span>/</span><b>Shopify &amp; eCommerce</b></nav>
+      <h1>An online store built to <mark>sell</mark>, not just to look good.</h1>
+      <p class="lead">We design and build stores on Shopify, WooCommerce or custom platforms, with fast checkout, local payments and everything you need to grow.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#platform" class="btn btn-ghost">Which platform?</a>
+      </div>
+    </div>
+
+    <div class="sh-store" aria-label="Store demo">
+      <div class="sh-top"><span>Loom &amp; Co.</span><span class="sh-cart" id="shCart">Cart <b id="shCount">0</b></span></div>
+      <div class="sh-prod">
+        <div class="sh-img" aria-hidden="true">🧶</div>
+        <div>
+          <h3>Handwoven throw blanket</h3>
+          <p class="sh-price">$48.00</p>
+          <button type="button" class="sh-add" id="shAdd">Add to cart</button>
+        </div>
+      </div>
+      <div class="sh-boost">
+        <h4>Store boosters <small>(tap to switch on)</small></h4>
+        <div class="sh-togs" id="shTogs"></div>
+        <div class="sh-meter">
+          <span>Conversion rate <strong id="shRate">1.8%</strong></span>
+          <div class="sh-bar"><i id="shBar"></i></div>
+          <small>Illustration only. Real results vary by store.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Everything a store needs</h2><p>From the first product page to the delivery email.</p></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Custom store design</h3><p>A look that fits your brand and makes buying feel easy.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Fast, simple checkout</h3><p>Fewer steps and fewer abandoned carts.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Local and global payments</h3><p>Cards, wallets and mobile banking in one place.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Inventory and shipping</h3><p>Stock sync, delivery rates and courier connections.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Store migration</h3><p>Move products, customers and orders from your old platform safely.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Marketing-ready</h3><p>Tracking pixels, product feeds and email flows set up from day one.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="platform">
+  <div class="wrap">
+    <div class="sec-head"><h2>Which platform fits you?</h2><p>Pick what matters most to you right now.</p></div>
+    <div class="tab-list" role="tablist" id="shNeeds">
+      <button type="button" role="tab" aria-selected="true" data-sh-need="easy">Launch quickly</button>
+      <button type="button" role="tab" aria-selected="false" data-sh-need="control">Full control</button>
+      <button type="button" role="tab" aria-selected="false" data-sh-need="custom">Unusual requirements</button>
+    </div>
+    <div class="sh-result" id="shResult" aria-live="polite"><h3></h3><p></p><div class="chips"></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Payments and shipping we connect</h2></div>
+    <div class="chips"><span>Stripe</span><span>PayPal</span><span>bKash</span><span>Nagad</span><span>SSLCommerz</span><span>Apple Pay</span><span>Pathao</span><span>Steadfast</span><span>DHL</span></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How a store project runs</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Plan the catalog</h3><p>Products, categories, shipping and payment choices.</p></div>
+      <div class="step"><h3>Design and build</h3><p>Store theme, product pages and checkout.</p></div>
+      <div class="step"><h3>Test orders</h3><p>We place real test orders and check every email.</p></div>
+      <div class="step"><h3>Launch and grow</h3><p>We go live and improve with sales data.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Ready to open your store?" text="Tell us what you sell and where you ship. We will reply with a plan and quote within 48 hours." %}
+{% endblock %}

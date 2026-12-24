@@ -32,7 +32,7 @@
             <div>
               <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span>
               <h4>Web Development</h4>
-              <ul><li><a href="#services">WordPress</a></li><li><a href="#services">Shopify & eCommerce</a></li><li><a href="#services">Webflow & Framer</a></li><li><a href="#services">Website Redesign</a></li></ul>
+              <ul><li><a href="{% url 'webdev:wordpress' %}">WordPress</a></li><li><a href="{% url 'webdev:shopify_ecommerce' %}">Shopify &amp; eCommerce</a></li><li><a href="{% url 'webdev:webflow_framer' %}">Webflow &amp; Framer</a></li><li><a href="{% url 'webdev:website_redesign' %}">Website Redesign</a></li></ul>
             </div>
             <div>
               <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
@@ -95,10 +95,10 @@
             <details class="m-niche">
               <summary>Web Development</summary>
               <div class="m-subs">
-                <a href="{% url 'home' %}#services">WordPress</a>
-                <a href="{% url 'home' %}#services">Shopify &amp; eCommerce</a>
-                <a href="{% url 'home' %}#services">Webflow &amp; Framer</a>
-                <a href="{% url 'home' %}#services">Website Redesign</a>
+                <a href="{% url 'webdev:wordpress' %}">WordPress</a>
+                <a href="{% url 'webdev:shopify_ecommerce' %}">Shopify &amp; eCommerce</a>
+                <a href="{% url 'webdev:webflow_framer' %}">Webflow &amp; Framer</a>
+                <a href="{% url 'webdev:website_redesign' %}">Website Redesign</a>
               </div>
             </details>
 

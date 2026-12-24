@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}WordPress Development – Obidify{% endblock %}
+{% block description %}Fast, secure WordPress websites with custom themes, plugins and easy editing for your team.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">Web Development</a><span>/</span><b>WordPress</b></nav>
+      <h1>A WordPress site you can <mark>edit yourself</mark>.</h1>
+      <p class="lead">Custom-designed, fast and secure. We build it, then teach your team to update pages, posts and products without calling a developer.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#speed" class="btn btn-ghost">See the speed boost</a>
+      </div>
+    </div>
+
+    <div class="wp-win" aria-label="Pick a site type to preview">
+      <div class="wp-bar"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
+      <div class="wp-types" id="wpTypes">
+        <button type="button" data-wp-type="business" aria-pressed="true">Business site</button>
+        <button type="button" data-wp-type="blog" aria-pressed="false">Blog</button>
+        <button type="button" data-wp-type="store" aria-pressed="false">Online store</button>
+        <button type="button" data-wp-type="portfolio" aria-pressed="false">Portfolio</button>
+      </div>
+      <div class="wp-site" id="wpSite" data-type="business">
+        <div class="wp-nav"><b id="wpBrand"></b><span></span><span></span><span></span></div>
+        <div class="wp-hero"><h3 id="wpHead"></h3><p id="wpSub"></p><span class="wp-cta" id="wpCta"></span></div>
+        <div class="wp-cards"><i></i><i></i><i></i></div>
+      </div>
+      <div class="wp-plugs"><small>What we set up for this site</small><div class="chips" id="wpPlugs"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>WordPress done properly</h2><p>Powerful, but only when it is built well and kept up to date.</p></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Custom themes</h3><p>Designed for your brand, not a template everyone else uses.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Easy page editing</h3><p>Change text, images and layouts with simple blocks.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Built for SEO</h3><p>Clean structure, fast pages and tools to help you rank on Google.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Secure by default</h3><p>Firewall, login protection and regular backups from day one.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Plugins that fit</h3><p>Only the plugins you need, chosen for quality and speed.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Ongoing care</h3><p>Updates, monitoring and fixes so nothing breaks quietly.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="speed">
+  <div class="wrap">
+    <div class="sec-head"><h2>Speed that keeps visitors</h2><p>Slow sites lose customers. Here is a typical result when we optimise one. Example figures only.</p></div>
+    <div class="wp-speed">
+      <div class="wp-gauge" id="wpGauge" role="img" aria-label="Speed score"><strong id="wpScore">38</strong></div>
+      <div>
+        <div class="tab-list" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-wp-speed="before">Before</button>
+          <button type="button" role="tab" aria-selected="false" data-wp-speed="after">After our work</button>
+        </div>
+        <p class="wp-load">Page load time <b id="wpLoad">6.2 s</b></p>
+        <p class="wp-verdict" id="wpVerdict" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Works with what you already use</h2></div>
+    <div class="chips"><span>WooCommerce</span><span>Elementor</span><span>Gutenberg</span><span>Yoast SEO</span><span>Rank Math</span><span>WPML</span><span>Mailchimp</span><span>Google Analytics</span></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How a WordPress project runs</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Plan the site</h3><p>Pages, goals and content, agreed before design starts.</p></div>
+      <div class="step"><h3>Design</h3><p>You approve the look on desktop and mobile.</p></div>
+      <div class="step"><h3>Build and speed-tune</h3><p>We develop, test and optimise every page.</p></div>
+      <div class="step"><h3>Launch and train</h3><p>We go live and show your team how to edit.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Planning a WordPress site?" text="Tell us what the site should do. We will reply with a plan and quote within 48 hours." %}
+{% endblock %}

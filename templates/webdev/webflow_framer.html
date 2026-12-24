@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Webflow &amp; Framer Development – Obidify{% endblock %}
+{% block description %}Beautiful, animated websites built in Webflow or Framer that your team can edit without code.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">Web Development</a><span>/</span><b>Webflow &amp; Framer</b></nav>
+      <h1>Designer-quality websites, <mark>no code</mark> to maintain.</h1>
+      <p class="lead">We build polished, animated sites in Webflow or Framer. They look exactly like the design, load fast and are easy for your team to update.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a quote
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#compare" class="btn btn-ghost">Webflow or Framer?</a>
+      </div>
+    </div>
+
+    <div aria-label="Responsive preview demo">
+      <div class="tab-list" role="group" aria-label="Choose a screen size" id="wbfSizes">
+        <button type="button" data-wbf-size="desktop" aria-selected="true">Desktop</button>
+        <button type="button" data-wbf-size="tablet" aria-selected="false">Tablet</button>
+        <button type="button" data-wbf-size="mobile" aria-selected="false">Mobile</button>
+      </div>
+      <div class="wbf-stage">
+        <div class="wbf-frame" id="wbfFrame" data-size="desktop">
+          <div class="wbf-nav"><b>Studio Nova</b><span class="wbf-links"><i></i><i></i><i></i></span><span class="wbf-burger">☰</span></div>
+          <div class="wbf-hero"><h3>We make brands move</h3><p>Design, motion and web for bold companies.</p><span class="wbf-btn">See our work</span></div>
+          <div class="wbf-grid"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <p class="wbf-cap" id="wbfCap" aria-live="polite">Desktop · 1440 px</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Why teams choose no-code builders</h2></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Pixel-perfect design</h3><p>The finished site matches the design, down to the spacing.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Smooth animations</h3><p>Scroll effects and hover moments that feel premium.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Edit without developers</h3><p>Change text, images and blog posts right on the page.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Built-in CMS</h3><p>Blogs, case studies and team pages managed in one place.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Fast and secure hosting</h3><p>Global hosting with SSL included.</p></article>
+      <article class="feat"><span class="num">06</span><h3>SEO ready</h3><p>Clean structure, meta controls and fast load times.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head"><h2>Webflow or Framer?</h2><p>Both are great. The right one depends on your site. We will recommend after a short chat.</p></div>
+    <div class="tab-list" role="tablist" id="wbfTabs">
+      <button type="button" role="tab" aria-selected="true" data-wbf-tool="webflow">Webflow</button>
+      <button type="button" role="tab" aria-selected="false" data-wbf-tool="framer">Framer</button>
+    </div>
+    <div class="wbf-cmp" id="wbfCmp" aria-live="polite">
+      <div><h4>Best for</h4><p id="wbfBest"></p></div>
+      <div><h4>Strengths</h4><p id="wbfStrong"></p></div>
+      <div><h4>Think twice if</h4><p id="wbfThink"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How we build it</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Design</h3><p>Layouts and style, approved before building.</p></div>
+      <div class="step"><h3>Build</h3><p>We build every page and make it responsive.</p></div>
+      <div class="step"><h3>Add motion and CMS</h3><p>Animations and editable content sections.</p></div>
+      <div class="step"><h3>Launch and handover</h3><p>Go live, plus a video guide for your team.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Have a design to bring to life?" text="Share your design or idea. We will reply with a plan and quote within 48 hours." %}
+{% endblock %}
