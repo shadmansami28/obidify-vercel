@@ -84,7 +84,7 @@ class Subscriber(models.Model):
 class Project(models.Model):
     name = models.CharField(max_length=120)
     image = models.ImageField(upload_to="projects/", help_text="Best size: 1600 x 1000 pixels (16:10). Keep it under 1 MB.")
-    description = models.TextField(max_length=400, help_text="2 to 3 short sentences.")
+    description = models.TextField( help_text="2 to 3 short sentences.")
     technologies = models.CharField(max_length=300, help_text="Separate with commas. Example: Django, React, PostgreSQL")
     order = models.PositiveSmallIntegerField(default=0, help_text="Lower numbers appear first. Projects with the same number show newest first.")
     published = models.BooleanField(default=True)
