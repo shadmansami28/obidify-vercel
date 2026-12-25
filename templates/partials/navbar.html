@@ -42,7 +42,7 @@
             <a class="mega-all" href="#services"><span>Explore all services</span><span>→</span></a>
           </div>
         </li>
-        <li><a href="#work">Work</a></li>
+        <li><a href="{% url 'company:work' %}">Work</a></li>
         <li><a href="{% url 'company:about' %}">About</a></li>
         <li><a href="{% url 'company:resources' %}">Resources</a></li>
         <li><a href="{% url 'company:contact' %}">Contact</a></li>
@@ -116,7 +116,7 @@
           </div>
         </details>
 
-        <a href="{% url 'home' %}#work">Work</a>
+        <a href="{% url 'company:work' %}">Work</a>
         <a href="{% url 'company:about' %}">About</a>
         <a href="{% url 'company:resources' %}">Resources</a>
         <a href="{% url 'company:contact' %}">Contact</a>

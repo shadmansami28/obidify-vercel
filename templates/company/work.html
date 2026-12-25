@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Our Work – Obidify{% endblock %}
+{% block description %}A selection of websites, software and AI projects we have built for clients.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap wk-top">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><b>Work</b></nav>
+    <h1>Real projects, built for <mark>real businesses</mark>.</h1>
+    <p class="lead">A selection of the websites, software and AI systems we have delivered. Every project here is client work, built to solve a real problem.</p>
+    {% if projects %}
+    <div class="wk-facts">
+      <span><b>{{ projects|length }}</b> project{{ projects|length|pluralize }} shown</span>
+      <span><b>{{ techs|length }}</b> technologies used</span>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    {% if projects %}
+    {% if techs|length > 1 %}
+    <div class="wk-filters" id="wkFilters" role="group" aria-label="Filter projects by technology">
+      <button type="button" data-wk-filter="all" aria-pressed="true">All</button>
+      {% for t in techs %}<button type="button" data-wk-filter="{{ t|lower }}" aria-pressed="false">{{ t }}</button>{% endfor %}
+    </div>
+    {% endif %}
+    <p class="wk-count" id="wkCount" aria-live="polite"></p>
+
+    <div class="wk-grid" id="wkGrid">
+      {% for p in projects %}
+        <article class="wk-card" data-tech="{% for t in p.tech_list %}{{ t|lower }}{% if not forloop.last %}|{% endif %}{% endfor %}">
+        <button type="button" class="wk-thumb wk-open" aria-label="View details of {{ p.name }}">
+          <img src="{{ p.image.url }}" alt="Screenshot of {{ p.name }}" loading="lazy">
+        </button>
+        <div class="wk-body">
+          <h3>{{ p.name }}</h3>
+          <p class="wk-desc">{{ p.description }}</p>
+          <div class="wk-tags">{% for t in p.tech_list %}<span>{{ t }}</span>{% endfor %}</div>
+          <button type="button" class="wk-more wk-open">View details →</button>
+          <div class="wk-extra" hidden>{% for extra in p.images.all %}<span data-src="{{ extra.image.url }}"></span>{% endfor %}</div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="wk-empty" id="wkNone" hidden>No projects use that technology yet.</p>
+    {% else %}
+    <p class="wk-empty">Our first projects are being added. Please check back soon.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="wk-nda">
+      <span class="wk-lock" aria-hidden="true">🔒</span>
+      <div>
+        <h2>Why there are no links</h2>
+        <p>These are real client projects covered by non-disclosure agreements. We show screenshots and the technology behind them, but we never link to the live sites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>What every project gets</h2></div>
+    <div class="steps">
+      <div class="step"><h3>A clear plan</h3><p>Scope, timeline and price agreed before we start.</p></div>
+      <div class="step"><h3>Weekly progress</h3><p>You see working results every week.</p></div>
+      <div class="step"><h3>Careful testing</h3><p>Checked on real devices with real data.</p></div>
+      <div class="step"><h3>Support after launch</h3><p>We stay on hand as your needs grow.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h2>Want results like these?</h2>
+      <p>Tell us about your project. We will reply within 48 hours with honest advice.</p>
+      <a href="{% url 'company:contact' %}" class="btn btn-yellow">Start a project
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<dialog class="wk-dialog" id="wkDialog" aria-labelledby="wkDlgTitle">
+  <button type="button" class="wk-close" id="wkClose" aria-label="Close">✕</button>
+  <div class="wk-car" id="wkCar" aria-roledescription="carousel" aria-label="Project photos">
+    <div class="wk-track" id="wkTrack" tabindex="0"></div>
+    <button type="button" class="wk-nav prev" id="wkPrev" aria-label="Previous photo">‹</button>
+    <button type="button" class="wk-nav next" id="wkNext" aria-label="Next photo">›</button>
+    <span class="wk-pos" id="wkPos" aria-live="polite"></span>
+  </div>
+  <div class="wk-dots" id="wkDots"></div>
+  <div class="wk-dlg-body">
+    <h3 id="wkDlgTitle"></h3>
+    <p id="wkDlgText"></p>
+    <small>Technologies used</small>
+    <div class="wk-tags" id="wkDlgTags"></div>
+    <p class="wk-dlg-note">🔒 The live link is not shown because this project is covered by an NDA.</p>
+  </div>
+</dialog>
+{% endblock %}

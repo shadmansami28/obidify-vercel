@@ -79,3 +79,34 @@ class Subscriber(models.Model):
 
     def __str__(self):
         return self.email
+
+
+class Project(models.Model):
+    name = models.CharField(max_length=120)
+    image = models.ImageField(upload_to="projects/", help_text="Best size: 1600 x 1000 pixels (16:10). Keep it under 1 MB.")
+    description = models.TextField(max_length=400, help_text="2 to 3 short sentences.")
+    technologies = models.CharField(max_length=300, help_text="Separate with commas. Example: Django, React, PostgreSQL")
+    order = models.PositiveSmallIntegerField(default=0, help_text="Lower numbers appear first. Projects with the same number show newest first.")
+    published = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["order", "-created_at"]
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def tech_list(self):
+        return [t.strip() for t in self.technologies.split(",") if t.strip()]
+
+class ProjectImage(models.Model):
+    project = models.ForeignKey(Project, related_name="images", on_delete=models.CASCADE)
+    image = models.ImageField(upload_to="projects/gallery/", help_text="Best size: 1600 x 1000 pixels (16:10). Keep it under 1 MB.")
+    order = models.PositiveSmallIntegerField(default=0, help_text="Lower numbers appear first.")
+
+    class Meta:
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return f"{self.project.name}, photo {self.pk}"

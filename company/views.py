@@ -4,7 +4,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .forms import ContactForm, SubscribeForm
-from .models import Resource, Subscriber, TeamMember
+from .models import Project, Resource, Subscriber, TeamMember
 
 
 def about(request):
@@ -55,3 +55,10 @@ def contact(request):
     else:
         form = ContactForm()
     return render(request, "company/contact.html", {"form": form})
+
+
+def work(request):
+    projects = Project.objects.filter(published=True)
+    techs = sorted({t for p in projects for t in p.tech_list}, key=str.lower)
+    projects = Project.objects.filter(published=True).prefetch_related("images")
+    return render(request, "company/work.html", {"projects": projects, "techs": techs})

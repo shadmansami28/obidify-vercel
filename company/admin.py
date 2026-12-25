@@ -1,5 +1,43 @@
 from django.contrib import admin
-from .models import ContactMessage, Resource, Subscriber, TeamMember
+from django.utils.html import format_html
+
+from .models import ContactMessage, Project, ProjectImage, Resource, Subscriber, TeamMember
+
+class ProjectImageInline(admin.TabularInline):
+    model = ProjectImage
+    extra = 3
+    fields = ("image", "preview", "order")
+    readonly_fields = ("preview",)
+    verbose_name = "extra photo"
+    verbose_name_plural = "Extra photos (only shown in the details pop-up)"
+
+    @admin.display(description="Preview")
+    def preview(self, obj):
+        if obj.pk and obj.image:
+            return format_html('<img src="{}" style="width:96px;height:60px;object-fit:cover;border-radius:6px">', obj.image.url)
+        return "–"
+@admin.register(Project)
+class ProjectAdmin(admin.ModelAdmin):
+    list_display = ("thumb", "name", "order", "published", "created_at")
+    list_display_links = ("thumb", "name")
+    list_editable = ("order", "published")
+    list_filter = ("published",)
+    inlines = [ProjectImageInline]
+    search_fields = ("name", "description", "technologies")
+    readonly_fields = ("preview",)
+    fields = ("name", "image", "preview", "description", "technologies", "order", "published")
+
+    @admin.display(description="Image")
+    def thumb(self, obj):
+        if obj.image:
+            return format_html('<img src="{}" style="width:72px;height:45px;object-fit:cover;border-radius:6px">', obj.image.url)
+        return "–"
+
+    @admin.display(description="Preview")
+    def preview(self, obj):
+        if obj.pk and obj.image:
+            return format_html('<img src="{}" style="max-width:360px;border-radius:8px">', obj.image.url)
+        return "Upload an image and save to see a preview."
 
 
 @admin.register(TeamMember)
