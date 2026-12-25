@@ -1,0 +1,33 @@
+.gad-serp{background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 30px 70px rgba(16,17,20,.18)}
+.gad-search{border:1.5px solid var(--line);border-radius:999px;padding:11px 18px;font-weight:600;margin-bottom:16px}
+.gad-ad{padding:4px 4px 16px;border-bottom:1px solid var(--line)}
+.gad-ad small{color:var(--muted);font-size:13px}
+.gad-ad small b{color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:0 4px;font-size:11px}
+.gad-ad h3{color:#1a3fa8;font-size:19px;margin:6px 0 4px;letter-spacing:-.01em}
+.gad-ad p{color:#444;font-size:14px;margin-bottom:10px}
+.gad-ext{display:flex;gap:8px;flex-wrap:wrap}
+.gad-ext span{font-size:13px;font-weight:700;color:#1a3fa8;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.gad-org{padding:14px 4px;display:grid;gap:8px}
+.gad-org i{height:10px;border-radius:5px;background:var(--soft)}
+.gad-org i:last-child{width:70%}
+.gad-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gad-stats div{background:var(--dark);color:#fff;border-radius:14px;padding:12px 14px}
+.gad-stats small{color:#a9acb5;font-weight:600;font-size:12px}
+.gad-stats strong{display:block;font-size:22px;letter-spacing:-.02em;color:var(--yellow)}
+
+.gad-type{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.gad-type h3{font-size:24px;margin-bottom:8px}
+.gad-type p{color:var(--muted);font-size:17px;max-width:720px;margin-bottom:16px}
+
+.gad-calc{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px;align-items:center}
+.gad-calc label{display:block;font-weight:700;margin-bottom:24px}
+.gad-calc label span{display:flex;justify-content:space-between;gap:12px}
+.gad-calc output{color:var(--muted)}
+.gad-calc input[type=range]{width:100%;accent-color:var(--ink);margin-top:12px}
+.gad-res{display:grid;gap:12px}
+.gad-res div{background:var(--dark);color:#fff;border-radius:18px;padding:18px 22px}
+.gad-res small{color:#a9acb5;font-weight:600}
+.gad-res strong{display:block;font-size:32px;letter-spacing:-.03em;color:var(--yellow)}
+
+@media(max-width:1040px){.gad-calc{grid-template-columns:1fr}}
+@media(max-width:640px){.gad-stats strong{font-size:18px}}

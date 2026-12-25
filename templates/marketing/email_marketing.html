@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Email Marketing – Obidify{% endblock %}
+{% block description %}Newsletters, welcome series and automated flows that turn subscribers into repeat customers.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">Digital Marketing</a><span>/</span><b>Email Marketing</b></nav>
+      <h1>The channel you <mark>own</mark>: email that earns repeat sales.</h1>
+      <p class="lead">We build your list, design emails people open and set up automated flows that sell while you work.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a free plan
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#flows" class="btn btn-ghost">See email flows</a>
+      </div>
+    </div>
+
+    <div class="em-card">
+      <label for="emSubject" class="em-label">Try a subject line</label>
+      <input id="emSubject" type="text" maxlength="100" value="Your 20% welcome offer is inside">
+      <div class="em-inbox"><span class="em-dot"></span><div><b>Loom &amp; Co.</b><span id="emPreview"></span></div></div>
+      <div class="em-score">
+        <span>Score <strong id="emScore">0</strong> / 100</span>
+        <div class="em-bar"><i id="emBar"></i></div>
+      </div>
+      <ul class="em-tips" id="emTips" aria-live="polite"></ul>
+      <small>A rough guide only. Real results depend on your audience.</small>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="flows">
+  <div class="wrap">
+    <div class="sec-head"><h2>Emails that run on autopilot</h2><p>Set up once, then they work for you every day.</p></div>
+    <div class="tab-list" role="tablist" id="emTabs">
+      <button type="button" role="tab" aria-selected="true" data-em-flow="welcome">Welcome series</button>
+      <button type="button" role="tab" aria-selected="false" data-em-flow="cart">Abandoned cart</button>
+      <button type="button" role="tab" aria-selected="false" data-em-flow="post">After purchase</button>
+      <button type="button" role="tab" aria-selected="false" data-em-flow="win">Win-back</button>
+    </div>
+    <div class="em-flowbox">
+      <ol class="em-flow" id="emFlow"></ol>
+      <div class="em-stat"><small id="emStatLabel"></small><strong id="emStat"></strong></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>What we handle</h2></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>List growth</h3><p>Signup forms, offers and lead magnets that grow your list.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Email design</h3><p>Mobile-friendly templates in your brand style.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Segmentation</h3><p>The right message to the right group, not one email to all.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Deliverability</h3><p>Setup that keeps your emails out of spam.</p></article>
+      <article class="feat"><span class="num">05</span><h3>A/B testing</h3><p>We test subject lines and offers to lift opens and sales.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Revenue reports</h3><p>See exactly how much money each email earned.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Platforms we work with</h2></div>
+    <div class="chips"><span>Mailchimp</span><span>Klaviyo</span><span>Brevo</span><span>HubSpot</span><span>ActiveCampaign</span><span>Shopify Email</span><span>SendGrid</span></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How we get started</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Review your list</h3><p>We clean it and see who your best subscribers are.</p></div>
+      <div class="step"><h3>Plan the flows</h3><p>We choose the emails that earn the most first.</p></div>
+      <div class="step"><h3>Write and design</h3><p>You approve each email before it goes live.</p></div>
+      <div class="step"><h3>Send and improve</h3><p>We test, learn and report every month.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Ready to make email work harder?" text="Tell us which email tool you use and how big your list is. We will reply with a plan within 48 hours." %}
+{% endblock %}

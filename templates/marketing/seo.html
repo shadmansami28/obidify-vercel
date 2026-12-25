@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}SEO Services – Obidify{% endblock %}
+{% block description %}Get found on Google with technical SEO, on-page optimisation, content and link building that brings steady, free traffic.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">Digital Marketing</a><span>/</span><b>SEO</b></nav>
+      <h1>Be the result people <mark>click first</mark> on Google.</h1>
+      <p class="lead">We fix what holds your site back, create content people search for and earn the links that push you up. The traffic is free and it keeps growing.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a free audit
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#growth" class="btn btn-ghost">See the growth</a>
+      </div>
+    </div>
+
+    <div class="seo-card" aria-label="Demo: climbing the search results">
+      <div class="seo-q"><span>🔍</span> best plumber in my area</div>
+      <ol class="seo-serp" id="seoList">
+        <li><b>Rival Plumbing Co.</b><small>rivalplumbing.com</small></li>
+        <li><b>City Pipe Experts</b><small>citypipeexperts.com</small></li>
+        <li><b>Quick Fix Plumbers</b><small>quickfixplumbers.com</small></li>
+        <li><b>Plumbers Directory</b><small>plumbersdirectory.com</small></li>
+        <li class="me"><b>Your Business</b><small>yourbusiness.com</small></li>
+      </ol>
+      <div class="seo-foot">
+        <span>Your position <strong id="seoPos">#5</strong></span>
+        <div><button type="button" id="seoRun">Run SEO ▶</button><button type="button" id="seoReset" class="seo-ghost">Reset</button></div>
+      </div>
+      <p class="seo-msg" id="seoMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="growth">
+  <div class="wrap">
+    <div class="sec-head"><h2>SEO is a compounding investment</h2><p>Paid ads stop when the budget stops. SEO traffic keeps building. Example figures only.</p></div>
+    <div class="tab-list" role="tablist" id="seoModes">
+      <button type="button" role="tab" aria-selected="true" data-seo-mode="with">With SEO</button>
+      <button type="button" role="tab" aria-selected="false" data-seo-mode="without">Without SEO</button>
+    </div>
+    <div class="seo-chart" id="seoChart" role="img" aria-label="Monthly visitors over six months"></div>
+    <p class="seo-chart-note" id="seoChartNote" aria-live="polite"></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>What an SEO plan covers</h2><p>Pick an area to see what we do.</p></div>
+    <div class="tab-list" role="tablist" id="seoAreas">
+      <button type="button" role="tab" aria-selected="true" data-seo-area="tech">Technical</button>
+      <button type="button" role="tab" aria-selected="false" data-seo-area="onpage">On-page</button>
+      <button type="button" role="tab" aria-selected="false" data-seo-area="content">Content</button>
+      <button type="button" role="tab" aria-selected="false" data-seo-area="links">Links</button>
+      <button type="button" role="tab" aria-selected="false" data-seo-area="local">Local SEO</button>
+    </div>
+    <div class="seo-area" id="seoArea"><h3></h3><p></p><ul></ul></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>How we report</h2></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Rankings you can see</h3><p>Track the keywords that matter and how they move each month.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Traffic and enquiries</h3><p>We measure calls, forms and sales, not just visits.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Plain-English updates</h3><p>A short monthly summary and clear next steps.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How an SEO project runs</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Audit</h3><p>We find technical problems and missed opportunities.</p></div>
+      <div class="step"><h3>Keyword plan</h3><p>We choose terms your customers really search for.</p></div>
+      <div class="step"><h3>Fix and create</h3><p>We improve pages and publish helpful content.</p></div>
+      <div class="step"><h3>Build and report</h3><p>We earn links and show your progress every month.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Want a free SEO audit?" text="Put your website address in the message. We will reply with what to fix first within 48 hours." %}
+{% endblock %}

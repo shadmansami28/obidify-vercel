@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Social Media Marketing – Obidify{% endblock %}
+{% block description %}Content, community and growth on Instagram, Facebook, LinkedIn and TikTok, planned and posted for you.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">Digital Marketing</a><span>/</span><b>Social Media Marketing</b></nav>
+      <h1>Social media that builds a <mark>real audience</mark>, not just posts.</h1>
+      <p class="lead">We plan, create and publish content that people want to follow, and we reply to your community so your brand feels alive every day.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a content plan
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#platforms" class="btn btn-ghost">Choose platforms</a>
+      </div>
+    </div>
+
+    <div class="smm-cal" aria-label="Sample weekly content calendar. Tap a day.">
+      <div class="smm-days" id="smmDays" role="group" aria-label="Days of the week"></div>
+      <div class="smm-post" id="smmPost" aria-live="polite">
+        <span class="smm-plat" id="smmPlat"></span>
+        <h3 id="smmTitle"></h3>
+        <p id="smmText"></p>
+        <small id="smmType"></small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>A healthy content mix</h2><p>Posts that only sell get ignored. We balance four kinds of content.</p></div>
+    <div class="smm-mix" role="img" aria-label="Content mix: 40% educational, 25% behind the scenes, 20% community, 15% promotional">
+      <span style="flex:40"><b>40%</b>Educational</span>
+      <span style="flex:25"><b>25%</b>Behind the scenes</span>
+      <span style="flex:20"><b>20%</b>Community</span>
+      <span style="flex:15"><b>15%</b>Promotional</span>
+    </div>
+  </div>
+</section>
+
+<section id="platforms">
+  <div class="wrap">
+    <div class="sec-head"><h2>The right platform for your business</h2><p>You do not need to be everywhere. Pick the place your customers are.</p></div>
+    <div class="tab-list" role="tablist" id="smmPlats">
+      <button type="button" role="tab" aria-selected="true" data-smm-plat="instagram">Instagram</button>
+      <button type="button" role="tab" aria-selected="false" data-smm-plat="facebook">Facebook</button>
+      <button type="button" role="tab" aria-selected="false" data-smm-plat="linkedin">LinkedIn</button>
+      <button type="button" role="tab" aria-selected="false" data-smm-plat="tiktok">TikTok</button>
+    </div>
+    <div class="smm-plat-box" id="smmPlatBox" aria-live="polite"><h3></h3><p></p><div class="chips"></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>What is included</h2></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Strategy and calendar</h3><p>A monthly plan you approve before anything goes live.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Design and video</h3><p>Posts, carousels, reels and stories in your brand style.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Copywriting</h3><p>Captions and hashtags written in your voice.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Scheduling</h3><p>Posted at the best times, without you lifting a finger.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Community management</h3><p>We answer comments and messages quickly.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Monthly analytics</h3><p>What worked, what did not and what we will do next.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How we work with you</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Brand and audience</h3><p>We learn your voice and who you want to reach.</p></div>
+      <div class="step"><h3>Plan the month</h3><p>Topics, formats and dates, ready for approval.</p></div>
+      <div class="step"><h3>Create and post</h3><p>We produce and publish, with your final say.</p></div>
+      <div class="step"><h3>Engage and report</h3><p>We talk with followers and share clear results.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Ready to grow on social media?" text="Tell us your business and which platforms you use. We will reply with a plan within 48 hours." %}
+{% endblock %}

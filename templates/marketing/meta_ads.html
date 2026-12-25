@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Meta Ads (Facebook &amp; Instagram) – Obidify{% endblock %}
+{% block description %}Facebook and Instagram ad campaigns with strong creative, smart targeting and tracking that connects ads to sales.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">Digital Marketing</a><span>/</span><b>Meta Ads</b></nav>
+      <h1>Put your offer in front of people <mark>scrolling right now</mark>.</h1>
+      <p class="lead">We run Facebook and Instagram ads with scroll-stopping creative and careful targeting, then measure what really turns into sales.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a free review
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#funnel" class="btn btn-ghost">See the funnel</a>
+      </div>
+    </div>
+
+    <div class="meta-demo">
+      <div class="tab-list" role="group" aria-label="Choose an ad format" id="metaFormats">
+        <button type="button" data-meta-format="feed" aria-selected="true">Feed ad</button>
+        <button type="button" data-meta-format="story" aria-selected="false">Story ad</button>
+      </div>
+      <div class="meta-ad" id="metaAd" data-format="feed" aria-label="Example ad preview">
+        <div class="meta-top"><span class="meta-av">L</span><div><b>Loom &amp; Co.</b><small>Sponsored</small></div></div>
+        <p class="meta-text">Cozy handmade throws. Free delivery this week only.</p>
+        <div class="meta-img" aria-hidden="true">🧶</div>
+        <div class="meta-foot"><span><small>loomandco.com</small><b>Handwoven throws</b></span><span class="meta-cta">Shop now</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Choose your audience</h2><p>Turn targeting options on and watch the estimated reach narrow. Illustration only.</p></div>
+    <div class="meta-aud">
+      <div class="meta-togs" id="metaTogs"></div>
+      <div class="meta-reach"><small>Estimated people you can reach</small><strong id="metaReach">0</strong><p id="metaNote"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="funnel">
+  <div class="wrap">
+    <div class="sec-head"><h2>Ads for every stage of buying</h2><p>Different people need different messages.</p></div>
+    <div class="tab-list" role="tablist" id="metaFunnel">
+      <button type="button" role="tab" aria-selected="true" data-meta-stage="aware">Awareness</button>
+      <button type="button" role="tab" aria-selected="false" data-meta-stage="consider">Consideration</button>
+      <button type="button" role="tab" aria-selected="false" data-meta-stage="convert">Conversion</button>
+    </div>
+    <div class="meta-stage" id="metaStage" aria-live="polite"><h3></h3><p></p><div class="chips"></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>What you get</h2></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Creative that stops the scroll</h3><p>Images, short videos and copy made for each placement.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Pixel and conversion tracking</h3><p>Know which ads lead to purchases and enquiries.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Retargeting</h3><p>Bring back visitors who looked but did not buy.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Lookalike audiences</h3><p>Find new people similar to your best customers.</p></article>
+      <article class="feat"><span class="num">05</span><h3>A/B testing</h3><p>We test images, headlines and offers to lower your cost.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Messenger and WhatsApp ads</h3><p>Start conversations that turn into orders.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How we run your ads</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Plan</h3><p>Goals, audiences and the offer to promote.</p></div>
+      <div class="step"><h3>Create</h3><p>We design and write the ads for you to approve.</p></div>
+      <div class="step"><h3>Launch and test</h3><p>Several versions run until a winner appears.</p></div>
+      <div class="step"><h3>Scale</h3><p>More budget goes to what works, with weekly reports.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Ready to advertise on Facebook and Instagram?" text="Tell us what you sell and your monthly budget. We will reply with a plan within 48 hours." %}
+{% endblock %}

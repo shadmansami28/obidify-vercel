@@ -1,0 +1,33 @@
+.smm-cal{background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 30px 70px rgba(16,17,20,.18)}
+.smm-days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:16px}
+.smm-day{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13px}
+.smm-day i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.smm-day[data-t="educational"] i{background:var(--yellow)}
+.smm-day[data-t="behind"] i{background:var(--ink)}
+.smm-day[data-t="community"] i{background:#8ab4ff}
+.smm-day[data-t="promo"] i{background:#ff8a7a}
+.smm-day[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.smm-post{background:var(--soft);border-radius:18px;padding:20px;min-height:170px}
+.smm-plat{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:var(--yellow);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.smm-post h3{font-size:19px;margin-bottom:6px}
+.smm-post p{color:var(--muted);font-size:15px;margin-bottom:8px}
+.smm-post small{font-weight:700}
+
+.smm-mix{display:flex;gap:6px;border-radius:18px;overflow:hidden}
+.smm-mix span{padding:22px 14px;font-weight:700;font-size:14px;min-width:0}
+.smm-mix span b{display:block;font-size:28px;letter-spacing:-.03em;margin-bottom:2px}
+.smm-mix span:nth-child(1){background:var(--yellow)}
+.smm-mix span:nth-child(2){background:var(--ink);color:#fff}
+.smm-mix span:nth-child(3){background:#cfe0ff}
+.smm-mix span:nth-child(4){background:#ffd2cb}
+
+.smm-plat-box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.smm-plat-box h3{font-size:24px;margin-bottom:8px}
+.smm-plat-box p{color:var(--muted);font-size:17px;max-width:720px;margin-bottom:16px}
+
+@media(max-width:640px){
+  .smm-days{gap:4px}
+  .smm-day{padding:10px 2px;font-size:11px}
+  .smm-mix{flex-direction:column}
+  .smm-mix span{flex:none!important}
+}

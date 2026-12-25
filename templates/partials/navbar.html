@@ -37,7 +37,7 @@
             <div>
               <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
               <h4>Digital Marketing</h4>
-              <ul><li><a href="#services">SEO</a></li><li><a href="#services">Google Ads</a></li><li><a href="#services">Meta Ads</a></li><li><a href="#services">Social Media Marketing</a></li><li><a href="#services">Email Marketing</a></li></ul>
+              <ul><li><a href="{% url 'marketing:seo' %}">SEO</a></li><li><a href="{% url 'marketing:google_ads' %}">Google Ads</a></li><li><a href="{% url 'marketing:meta_ads' %}">Meta Ads</a></li><li><a href="{% url 'marketing:social_media' %}">Social Media Marketing</a></li><li><a href="{% url 'marketing:email_marketing' %}">Email Marketing</a></li></ul>
             </div>
             <a class="mega-all" href="#services"><span>Explore all services</span><span>→</span></a>
           </div>
@@ -105,11 +105,11 @@
             <details class="m-niche">
               <summary>Digital Marketing</summary>
               <div class="m-subs">
-                <a href="{% url 'home' %}#services">SEO</a>
-                <a href="{% url 'home' %}#services">Google Ads</a>
-                <a href="{% url 'home' %}#services">Meta Ads</a>
-                <a href="{% url 'home' %}#services">Social Media Marketing</a>
-                <a href="{% url 'home' %}#services">Email Marketing</a>
+                <a href="{% url 'marketing:seo' %}">SEO</a>
+                <a href="{% url 'marketing:google_ads' %}">Google Ads</a>
+                <a href="{% url 'marketing:meta_ads' %}">Meta Ads</a>
+                <a href="{% url 'marketing:social_media' %}">Social Media Marketing</a>
+                <a href="{% url 'marketing:email_marketing' %}">Email Marketing</a>
               </div>
             </details>
 

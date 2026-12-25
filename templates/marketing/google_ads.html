@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Google Ads Management – Obidify{% endblock %}
+{% block description %}Search, Shopping, Display and YouTube campaigns managed for real leads and sales, not just clicks.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'home' %}#services">Digital Marketing</a><span>/</span><b>Google Ads</b></nav>
+      <h1>Show up the moment customers <mark>search for you</mark>.</h1>
+      <p class="lead">We build and manage Google Ads campaigns that bring in leads and sales, and we track every dollar from click to customer.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-dark">Get a free review
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="#calc" class="btn btn-ghost">Estimate results</a>
+      </div>
+    </div>
+
+    <div class="gad-serp" aria-label="Example Google search ad">
+      <div class="gad-search"><span>🔍</span> emergency plumber near me</div>
+      <div class="gad-ad">
+        <small><b>Ad</b> · brightside-plumbing.com</small>
+        <h3>Emergency Plumber – 30 Min Arrival</h3>
+        <p>Licensed local plumbers. Fixed prices, no call-out fee. Book online in 30 seconds.</p>
+        <div class="gad-ext"><span>Call now</span><span>Get a quote</span><span>Pricing</span></div>
+      </div>
+      <div class="gad-org"><i></i><i></i></div>
+      <div class="gad-stats">
+        <div><small>Impressions</small><strong id="gadImp">0</strong></div>
+        <div><small>Clicks</small><strong id="gadClk">0</strong></div>
+        <div><small>Click rate</small><strong id="gadCtr">0%</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Campaign types we run</h2><p>Pick one to see when it works best.</p></div>
+    <div class="tab-list" role="tablist" id="gadTabs">
+      <button type="button" role="tab" aria-selected="true" data-gad-type="search">Search</button>
+      <button type="button" role="tab" aria-selected="false" data-gad-type="shopping">Shopping</button>
+      <button type="button" role="tab" aria-selected="false" data-gad-type="display">Display</button>
+      <button type="button" role="tab" aria-selected="false" data-gad-type="youtube">YouTube</button>
+      <button type="button" role="tab" aria-selected="false" data-gad-type="pmax">Performance Max</button>
+    </div>
+    <div class="gad-type" id="gadType" aria-live="polite"><h3></h3><p></p><div class="chips"></div></div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="sec-head"><h2>Estimate your results</h2><p>Move the sliders. This is a simple illustration, not a promise. Real results depend on your market.</p></div>
+    <div class="gad-calc">
+      <div>
+        <label><span>Monthly ad budget <output id="gadBudgetOut">$1,000</output></span><input type="range" id="gadBudget" min="200" max="10000" step="100" value="1000"></label>
+        <label><span>Cost per click <output id="gadCpcOut">$1.50</output></span><input type="range" id="gadCpc" min="0.2" max="5" step="0.1" value="1.5"></label>
+        <label><span>Visitors who enquire <output id="gadCrOut">5%</output></span><input type="range" id="gadCr" min="1" max="20" step="1" value="5"></label>
+      </div>
+      <div class="gad-res">
+        <div><small>Clicks each month</small><strong id="gadClicks">0</strong></div>
+        <div><small>Leads each month</small><strong id="gadLeads">0</strong></div>
+        <div><small>Cost per lead</small><strong id="gadCpl">$0</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>What we do every week</h2></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Keyword and negative lists</h3><p>Target buyers and block wasted clicks.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Ad copy testing</h3><p>We test headlines to raise your click rate.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Landing pages</h3><p>Pages built to turn the click into an enquiry.</p></article>
+      <article class="feat"><span class="num">04</span><h3>Conversion tracking</h3><p>Calls, forms and purchases measured accurately.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Bid and budget control</h3><p>Money moves to what works and away from what does not.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Clear monthly report</h3><p>Spend, leads and cost per lead in plain English.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><h2>How we launch</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Set goals</h3><p>What is a lead worth and what can you spend to win one?</p></div>
+      <div class="step"><h3>Build campaigns</h3><p>Keywords, ads and tracking set up properly.</p></div>
+      <div class="step"><h3>Launch and learn</h3><p>We watch daily during the first weeks.</p></div>
+      <div class="step"><h3>Optimise</h3><p>Weekly improvements to lower cost per lead.</p></div>
+    </div>
+  </div>
+</section>
+
+{% include "software/partials/quote_form.html" with heading="Want better results from Google Ads?" text="Tell us your goal and monthly budget. We will reply with a plan within 48 hours." %}
+{% endblock %}
