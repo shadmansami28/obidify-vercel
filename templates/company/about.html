@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}About Us – Obidify{% endblock %}
+{% block description %}Meet the team behind Obidify and how we build websites, software, AI and marketing that deliver results.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><b>About</b></nav>
+      <h1>A small team that builds <mark>big results</mark> for growing businesses.</h1>
+      <p class="lead">Obidify helps companies get online, work faster and reach more customers, with websites, software, AI, automation and marketing under one roof.</p>
+      <div class="hero-cta">
+        <a href="{% url 'company:contact' %}" class="btn btn-dark">Talk to us
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a href="{% url 'home' %}#services" class="btn btn-ghost">Our services</a>
+      </div>
+    </div>
+    <div class="ab-card">
+      <small>What we believe</small>
+      <p class="ab-quote" id="abQuote">We keep things simple and honest. If you do not need something, we will tell you.</p>
+      <div class="ab-dots" id="abDots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="ab-stats">
+      <div class="stat"><b data-count="120">0</b><span>Projects delivered</span></div>
+      <div class="stat"><b data-count="40">0</b><span>Automations live</span></div>
+      <div class="stat"><b data-count="25">0</b><span>Countries served</span></div>
+      <div class="stat"><b data-count="98">0</b><span>% clients return</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>How we work</h2><p>Six habits that shape every project.</p></div>
+    <div class="feat-grid">
+      <article class="feat"><span class="num">01</span><h3>Plain language</h3><p>No jargon. You always know what we are doing and why.</p></article>
+      <article class="feat"><span class="num">02</span><h3>Fixed scope and price</h3><p>You know the cost and timeline before we start.</p></article>
+      <article class="feat"><span class="num">03</span><h3>Weekly progress</h3><p>You see working results every week, not at the end.</p></article>
+      <article class="feat"><span class="num">04</span><h3>You own everything</h3><p>Code, designs and accounts are yours from day one.</p></article>
+      <article class="feat"><span class="num">05</span><h3>Built to last</h3><p>Clean code and clear documents so anyone can maintain it.</p></article>
+      <article class="feat"><span class="num">06</span><h3>Honest advice</h3><p>If a simpler or cheaper option works, we will say so.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Our journey</h2><p>Click a year to see what happened.</p></div>
+    <div class="tab-list" role="tablist" id="abYears"></div>
+    <div class="ab-event" id="abEvent" aria-live="polite"><h3></h3><p></p></div>
+  </div>
+</section>
+
+{% if team %}
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2>The people behind the work</h2><p>Real people who will answer your messages.</p></div>
+    <div class="ab-team">
+      {% for member in team %}
+      <article class="ab-member">
+        <span class="ab-av" aria-hidden="true">{{ member.initials }}</span>
+        <h3>{{ member.name }}</h3>
+        <b>{{ member.role }}</b>
+        {% if member.bio %}<p>{{ member.bio }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="band">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Let's build something good together</h2>
+      <p>Tell us about your idea. We will reply within 48 hours with honest advice.</p>
+      <a href="{% url 'company:contact' %}" class="btn btn-yellow">Contact us
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

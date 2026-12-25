@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Resources &amp; FAQ – Obidify{% endblock %}
+{% block description %}Guides on websites, software, AI, automation and marketing, plus answers to common questions.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap rs-top">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><b>Resources</b></nav>
+    <h1>Guides and answers for your next <mark>digital project</mark>.</h1>
+    <p class="lead">Practical advice in plain language. No jargon and no sales pitch.</p>
+    <div class="rs-search">
+      <span aria-hidden="true">🔍</span>
+      <input id="rsSearch" type="search" placeholder="Search articles" aria-label="Search articles">
+    </div>
+    <nav class="rs-cats" aria-label="Article categories">
+      <a href="{% url 'company:resources' %}"{% if not current %} aria-current="page"{% endif %}>All</a>
+      {% for key, label in categories %}
+      <a href="?category={{ key }}"{% if current == key %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</section>
+
+<section class="band" id="articles">
+  <div class="wrap">
+    {% if items %}
+    <div class="rs-grid">
+      {% for item in items %}
+      <a class="rs-card" href="{{ item.get_absolute_url }}" data-rs-card="{{ item.title|lower }} {{ item.summary|lower }}">
+        <span class="rs-tag">{{ item.get_category_display }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.summary }}</p>
+        <span class="rs-meta">{{ item.read_minutes }} min read · {{ item.created_at|date:"j M Y" }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <p class="rs-empty" id="rsNone" hidden>No articles match your search.</p>
+    {% else %}
+    <p class="rs-empty">New articles are coming soon.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section id="newsletter">
+  <div class="wrap">
+    <div class="rs-news">
+      <div>
+        <h2>Get new guides in your inbox</h2>
+        <p>One useful email when we publish something new. Unsubscribe any time.</p>
+      </div>
+      <form method="post" action="{% url 'company:subscribe' %}" novalidate>
+        {% csrf_token %}
+        {% for message in messages %}
+          <p class="notice {{ message.tags }}" role="status">{{ message }}</p>
+        {% endfor %}
+        <div class="hp" aria-hidden="true">{{ form.website }}</div>
+        <div class="rs-row">
+          {{ form.email }}
+          <button type="submit" class="btn btn-yellow">Subscribe</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>Frequently asked questions</h2></div>
+    <div class="rs-faqbar"><button type="button" id="rsToggleAll">Expand all</button></div>
+    <div class="faq">
+      <details><summary>How long does a typical project take?</summary><p>Websites usually take 2 to 4 weeks. Custom software and AI projects take 6 to 12 weeks, depending on scope.</p></details>
+      <details><summary>How much will it cost?</summary><p>After a short call we send a fixed quote with the scope, timeline and price, so there are no surprises.</p></details>
+      <details><summary>Can you add AI to my existing website or app?</summary><p>Yes. We can add chatbots, search, summaries or automation to what you already have.</p></details>
+      <details><summary>Do I own the code and the design?</summary><p>Yes. Everything we build for you belongs to you, including the code, designs and accounts.</p></details>
+      <details><summary>Do you offer support after launch?</summary><p>Yes. Every project includes a support period, with monthly plans available after that.</p></details>
+      <details><summary>Can you work with my existing tools?</summary><p>Usually yes. If a tool has an API, we can connect it. If it does not, we will suggest an alternative.</p></details>
+    </div>
+  </div>
+</section>
+{% endblock %}

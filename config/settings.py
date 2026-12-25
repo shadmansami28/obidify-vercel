@@ -58,6 +58,7 @@ INSTALLED_APPS = [
     'automation',
     'webdev',
     'marketing',
+    'company',
 ]
 
 MIDDLEWARE = [

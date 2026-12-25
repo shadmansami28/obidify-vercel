@@ -43,4 +43,5 @@ document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 // Bring the quote form into view after a submit (success or errors)
-if(document.querySelector('.field-error,.notice')){document.getElementById('contact').scrollIntoView()}
+const jump = document.querySelector('.field-error,.notice');
+if (jump) { (document.getElementById('contact') || jump).scrollIntoView(); }

@@ -43,9 +43,9 @@
           </div>
         </li>
         <li><a href="#work">Work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#faq">Resources</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="{% url 'company:about' %}">About</a></li>
+        <li><a href="{% url 'company:resources' %}">Resources</a></li>
+        <li><a href="{% url 'company:contact' %}">Contact</a></li>
       </ul>
       <div class="nav-right">
         <span class="lang" style="font-weight:600;font-size:15px">🌐 EN</span>
@@ -117,9 +117,9 @@
         </details>
 
         <a href="{% url 'home' %}#work">Work</a>
-        <a href="{% url 'home' %}#about">About</a>
-        <a href="{% url 'home' %}#faq">Resources</a>
-        <a href="{% url 'home' %}#contact">Contact</a>
+        <a href="{% url 'company:about' %}">About</a>
+        <a href="{% url 'company:resources' %}">Resources</a>
+        <a href="{% url 'company:contact' %}">Contact</a>
         <a href="{% url 'home' %}#contact" class="btn btn-yellow">Get a Quote →</a>
       </div>
     </div>

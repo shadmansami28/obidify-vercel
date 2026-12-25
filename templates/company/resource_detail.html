@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} – Obidify{% endblock %}
+{% block description %}{{ item.summary }}{% endblock %}
+
+{% block content %}
+<div class="rs-progress" aria-hidden="true"><i id="rsProgress"></i></div>
+
+<section class="page-hero">
+  <div class="wrap">
+    <article class="rs-article" id="rsArticle">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><a href="{% url 'company:resources' %}">Resources</a><span>/</span><b>{{ item.get_category_display }}</b></nav>
+      <span class="rs-tag">{{ item.get_category_display }}</span>
+      <h1>{{ item.title }}</h1>
+      <p class="rs-meta">{{ item.read_minutes }} min read · {{ item.created_at|date:"j M Y" }}</p>
+      <div class="rs-body">{{ item.content|linebreaks }}</div>
+      <div class="rs-note">
+        <b>Have a project in mind?</b>
+        <a href="{% url 'company:contact' %}" class="btn btn-dark">Talk to us</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+{% if related %}
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>Keep reading</h2></div>
+    <div class="rs-grid">
+      {% for r in related %}
+      <a class="rs-card" href="{{ r.get_absolute_url }}">
+        <span class="rs-tag">{{ r.get_category_display }}</span>
+        <h3>{{ r.title }}</h3>
+        <p>{{ r.summary }}</p>
+        <span class="rs-meta">{{ r.read_minutes }} min read</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

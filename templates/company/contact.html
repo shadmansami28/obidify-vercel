@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Contact Us – Obidify{% endblock %}
+{% block description %}Tell us about your project. We reply within 48 hours with honest advice and a clear next step.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a><span>/</span><b>Contact</b></nav>
+      <h1>Let's talk about <mark>your project</mark>.</h1>
+      <p class="lead">Send us a few lines. A real person reads every message and replies within 48 hours.</p>
+      <!-- Replace the phone, office and hours below with your real details -->
+      <ul class="ct-info">
+        <li><span class="ct-ico" aria-hidden="true">✉️</span><div><small>Email</small><b>hello@obidify.com</b></div><button type="button" class="ct-copy" data-copy="hello@obidify.com">Copy</button></li>
+        <li><span class="ct-ico" aria-hidden="true">📞</span><div><small>Phone</small><b>+00 000 000 0000</b></div></li>
+        <li><span class="ct-ico" aria-hidden="true">📍</span><div><small>Office</small><b>Your city, Country</b></div></li>
+        <li><span class="ct-ico" aria-hidden="true">🕘</span><div><small>Opening hours</small><b>Mon to Fri, 9:00 to 18:00</b></div></li>
+      </ul>
+    </div>
+
+    <form method="post" id="contact" class="quote ct-form" novalidate>
+      {% csrf_token %}
+      {% for message in messages %}
+        <p class="notice {{ message.tags }}" role="status">{{ message }}</p>
+      {% endfor %}
+      {% if form.non_field_errors %}<p class="notice error">{{ form.non_field_errors.0 }}</p>{% endif %}
+      <div class="ct-quick" id="ctQuick" hidden></div>
+      <div class="hp" aria-hidden="true">{{ form.website }}</div>
+      {% for field in form.visible_fields %}{% if field.name != "website" %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+      {% endif %}{% endfor %}
+      <button type="submit" class="btn btn-dark">Send message
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" stroke-width="2.5"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>What happens next</h2></div>
+    <div class="steps">
+      <div class="step"><h3>We read it</h3><p>Your message goes straight to the people who will do the work.</p></div>
+      <div class="step"><h3>We reply in 48 hours</h3><p>With questions, ideas or a time for a short call.</p></div>
+      <div class="step"><h3>Free discovery call</h3><p>We listen, then suggest the simplest way to reach your goal.</p></div>
+      <div class="step"><h3>Clear proposal</h3><p>Scope, timeline and a fixed price. You decide with no pressure.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="ct-help">
+      <div><h2>Looking for a quick answer?</h2><p>Our FAQ covers pricing, timelines, ownership and support.</p></div>
+      <a href="{% url 'company:resources' %}#faq" class="btn btn-ghost">Read the FAQ</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
